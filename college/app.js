@@ -18,7 +18,7 @@ const ROLES = ['أستاذ', 'أستاذ مساعد', 'مدرس', 'مدرس مس
 
 const KEY = 'zra3a.state.v1';
 const DEFAULTS = {
-  profile: { level: '1', program: null, termStart: '', termEnd: '', studentNo: '', group: '' },
+  profile: { level: '1', program: null, termStart: '', termEnd: '', studentNo: '', group: '', bylaw: 'new' },
   sessions: [],
   attendance: {},
   staff: [],
@@ -29,9 +29,10 @@ const DEFAULTS = {
 let S = load();
 let CUR = null;
 let EX = null;
+let TH = null;
 let TT = null;
 let CUR_INDEX = new Map();
-let ui = { view: 'today', day: todayIdx(), level: '1', sem: '1', program: null, search: '', dept: '' };
+let ui = { view: 'today', day: todayIdx(), level: '1', sem: '1', program: null, search: '', dept: '', theory: null };
 
 /* ---------------- storage ---------------- */
 function load() {
@@ -113,7 +114,7 @@ async function loadTimetable() {
   }
 }
 function groupEntries() {
-  if (!TT || !S.profile.group || !TT.groups[S.profile.group]) return null;
+  if (!TT || S.profile.level !== '1' || !S.profile.group || !TT.groups[S.profile.group]) return null;
   return TT.groups[S.profile.group];
 }
 function importTimetable() {
@@ -133,6 +134,13 @@ function importTimetable() {
   save(); render(); toast(n ? `اتضافت ${n} محاضرة للجدول` : 'الجدول متسجل بالفعل');
 }
 function renderOfficialTimetable() {
+  if (S.profile.level !== '1') {
+    return `<div class="empty">
+      <b>جدول المستوى التاني الأسبوعي لسه ماوصلنيش.</b><br>
+      مواعيد امتحانات النظري للفرقة التانية موجودة في تاب «امتحانات» — والجدول الأسبوعي هيتضاف أول ما الكلية تنزله.
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-act="goto" data-view="exams">امتحانات الفرقة التانية</button></div>
+    </div>`;
+  }
   const g = groupEntries();
   if (!g) {
     return `<div class="empty">
@@ -162,6 +170,45 @@ function renderOfficialTimetable() {
         <button class="btn soft sm" data-act="import-timetable">استخدمه كجدولي</button></div>
     </div>` + rows + (all ? `<p class="section-title">الثلاثاء (معامل — كل المجموعات)</p><div class="stack">${all}</div>` : '') +
     `<p class="small" style="margin-top:12px">المصدر: ${esc(TT.meta.source)}.</p>`;
+}
+
+async function loadTheory() {
+  try {
+    const res = await fetch('theory.json', { cache: 'no-cache' });
+    TH = await res.json();
+    localStorage.setItem('zra3a.theory', JSON.stringify(TH));
+  } catch (e) {
+    const cached = localStorage.getItem('zra3a.theory');
+    if (cached) TH = JSON.parse(cached);
+  }
+}
+function theorySchedules() { return TH && TH.schedules ? TH.schedules : []; }
+function theorySelected() {
+  const list = theorySchedules();
+  if (!list.length) return null;
+  if (ui.theory) { const hit = list.find(s => s.id === ui.theory); if (hit) return hit; }
+  const pref = `${S.profile.level || '1'}-${S.profile.bylaw || 'new'}`;
+  return list.find(s => s.id === pref) || list.find(s => s.level === S.profile.level) || list[0];
+}
+function renderTheory() {
+  const list = theorySchedules();
+  if (!list.length) return '';
+  const cur = theorySelected();
+  const chips = list.map(s => `<button class="chip" data-act="theory" data-id="${esc(s.id)}" aria-pressed="${cur && s.id === cur.id}">${esc(s.label)}</button>`).join('');
+  const rows = (cur ? cur.rows : []).map(r => {
+    const dl = daysLeft(r.date);
+    const badge = dl < 0 ? '<span class="pill grey">خلص</span>' : dl === 0 ? '<span class="pill bad">النهاردة</span>' : dl === 1 ? '<span class="pill warn">بكرة</span>' : `<span class="pill">بعد ${dl} يوم</span>`;
+    return `<div class="sess" style="opacity:${dl < 0 ? .55 : 1}">
+      <div class="time-col"><b>${esc(fmtDate(parseISO(r.date)))}</b><span>${esc(r.day)}</span></div>
+      <div class="sess-body"><h4>${esc(r.subject)}</h4>
+        <div class="meta"><span>${esc(cur.time)}</span>${r.code ? `<span class="pill grey">${esc(r.code)}</span>` : ''}</div>
+        ${r.note ? `<p class="small" style="margin-top:4px">${esc(r.note)}</p>` : ''}</div>
+      ${badge}</div>`;
+  }).join('');
+  return `<p class="section-title">جدول الامتحانات النظري</p>
+    <div class="chips" style="margin-bottom:8px">${chips}</div>
+    <div class="stack">${rows}</div>
+    <p class="small" style="margin-top:8px">${esc(TH.meta.source)}</p>`;
 }
 
 function daysLeft(dateStr) {
@@ -194,8 +241,21 @@ function renderExams() {
   if (!EX) { $('#examsTop').innerHTML = '<div class="empty">بجيب بيانات الامتحانات…</div>'; $('#examsList').innerHTML = ''; return; }
   const up = upcomingExams();
   const next = up.length ? up[0] : null;
+  const thSel = theorySelected();
+  const thUp = thSel ? thSel.rows.filter(r => daysLeft(r.date) >= 0) : [];
+  const thNext = thUp.length ? thUp[0] : null;
   let hero;
-  if (next) {
+  if (thNext && (!next || thNext.date < next.date)) {
+    const dl = daysLeft(thNext.date);
+    const sameDay = thUp.filter(r => r.date === thNext.date);
+    const when = dl === 0 ? 'النهاردة' : dl === 1 ? 'بكرة' : dl === 2 ? 'بعد بكرة' : `بعد ${dl} يوم`;
+    hero = `<div class="card hero">
+      <p class="sub">أقرب امتحان · ${esc(thNext.day)} ${esc(fmtDate(parseISO(thNext.date)))}</p>
+      <h2 style="margin-top:4px">${sameDay.map(r => esc(r.subject)).join(' + ')}</h2>
+      <p class="sub" style="margin-top:2px">نظري · ${esc(thSel.time)} · ${esc(thSel.label)}</p>
+      <div class="big" style="margin-top:10px">${esc(when)}</div>
+    </div>`;
+  } else if (next) {
     const dl = daysLeft(next.date);
     const sameDay = up.filter(e => e.date === next.date);
     const when = dl === 0 ? 'النهاردة' : dl === 1 ? 'بكرة' : dl === 2 ? 'بعد بكرة' : `بعد ${dl} يوم`;
@@ -206,7 +266,7 @@ function renderExams() {
       <div class="big" style="margin-top:10px">${esc(when)}</div>
     </div>`;
   } else {
-    hero = `<div class="card hero"><h2>مفيش امتحانات جاية مسجلة</h2><p class="sub" style="margin-top:4px">الجدول الحالي بيغطي امتحانات العملي والشفوي من 13 إلى 22 ديسمبر.</p></div>`;
+    hero = `<div class="card hero"><h2>مفيش امتحانات جاية مسجلة</h2><p class="sub" style="margin-top:4px">الجدول الحالي بيغطي امتحانات العملي والشفوي من ١٣ إلى ٢٢ ديسمبر.</p></div>`;
   }
 
   const g = groupOf(S.profile.studentNo);
@@ -254,6 +314,7 @@ function renderExams() {
   $('#examsTop').innerHTML = hero + studentCard;
   $('#examsList').innerHTML =
     labs +
+    renderTheory() +
     `<p class="section-title">جدول امتحانات العملي والشفوي</p><div class="stack">${examRows}</div>` +
     `<p class="small" style="margin-top:10px">${esc(EX.examRules.evenWeeks)} · ${esc(EX.examRules.oddWeeks)}</p>` +
     `<p class="section-title">تسليمات مهمة</p><div class="stack">${deadlines}</div>` +
@@ -719,6 +780,12 @@ function settingsSheet() {
     <div class="field"><label>رقمك في كشف الكلية</label><input type="tel" id="p_no" inputmode="numeric" placeholder="مثال: 1250" value="${esc(p.studentNo || '')}"></div>
     <div class="field"><label>المجموعة في جدول الفرقة الأولى</label>
       <select id="p_group"><option value="">—</option>${['A', 'B', 'C', 'D', 'E', 'اللائحة القديمة'].map(g => `<option value="${esc(g)}" ${g === p.group ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></div>
+    <div class="field"><label>اللائحة اللي بتمتحن بيها</label>
+      <select id="p_bylaw">
+        <option value="new" ${p.bylaw !== 'old' ? 'selected' : ''}>اللائحة الجديدة</option>
+        <option value="old" ${p.bylaw === 'old' ? 'selected' : ''}>اللائحة القديمة</option>
+      </select>
+      <p class="small" style="margin-top:4px">المواعيد والمقررات بتختلف بين اللائحتين — اختار اللي مكتوب في كشفك.</p></div>
     <div class="grid2">
       <div class="field"><label>بداية الترم</label><input type="date" id="p_start" value="${esc(p.termStart)}"></div>
       <div class="field"><label>نهاية الترم</label><input type="date" id="p_end" value="${esc(p.termEnd)}"></div>
@@ -870,6 +937,7 @@ document.addEventListener('click', async (e) => {
     S.staff = S.staff.filter(x => x.id !== btn.dataset.id); save(); renderStaff(); toast('اتمسح');
   }
   if (act === 'open-settings') settingsSheet();
+  if (act === 'theory') { ui.theory = btn.dataset.id; renderExams(); }
   if (act === 'goto') { closeSheet(); go(btn.dataset.view); }
   if (act === 'import-timetable') importTimetable();
   if (act === 'save-settings') {
@@ -877,6 +945,8 @@ document.addEventListener('click', async (e) => {
     S.profile.program = $('#p_program').value || null;
     S.profile.studentNo = ($('#p_no').value || '').replace(/[^0-9]/g, '');
     S.profile.group = $('#p_group') ? $('#p_group').value : '';
+    S.profile.bylaw = $('#p_bylaw') ? $('#p_bylaw').value : (S.profile.bylaw || 'new');
+    ui.theory = null;
     S.profile.termStart = $('#p_start').value;
     S.profile.termEnd = $('#p_end').value;
     S.settings.reminderMin = Number($('#p_rem').value);
@@ -916,7 +986,7 @@ $('#btnSettings').addEventListener('click', settingsSheet);
 
 /* ---------------- boot ---------------- */
 async function boot() {
-  await Promise.all([loadCurriculum(), loadExams(), loadTimetable()]);
+  await Promise.all([loadCurriculum(), loadExams(), loadTimetable(), loadTheory()]);
   ui.level = S.profile.level;
   ui.program = S.profile.program;
   render();
