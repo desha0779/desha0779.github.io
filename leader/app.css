@@ -276,3 +276,6 @@ input::placeholder{color:#9aa8a0}
 /* keep the hero dark after the design pass */
 .card.hero{background:linear-gradient(135deg,#164a2e,#2e7d4f);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(18,61,39,.18)}
 .card.hero .sub{color:rgba(255,255,255,.86)}
+
+/* keep the Netlify free-plan badge off the tab bar */
+#nl-badge-frame, iframe[id^="nl-badge"]{display:none!important}
