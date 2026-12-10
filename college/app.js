@@ -18,7 +18,7 @@ const ROLES = ['أستاذ', 'أستاذ مساعد', 'مدرس', 'مدرس مس
 
 const KEY = 'zra3a.state.v1';
 const DEFAULTS = {
-  profile: { level: '1', program: null, termStart: '', termEnd: '', studentNo: '', group: '', bylaw: 'new' },
+  profile: { level: '1', program: null, termStart: '', termEnd: '', studentNo: '', group: '', bylaw: 'new', onboarded: false },
   sessions: [],
   attendance: {},
   staff: [],
@@ -416,10 +416,10 @@ function renderToday() {
     hero = `<div class="card hero">
       <p class="sub">${esc(dateLine)}</p>
       <h2 style="margin-top:6px">أهلاً 👋</h2>
-      <p class="sub" style="margin-top:6px">لسه مفيش جدول محاضرات. ضيف محاضراتك مرة واحدة، وبعدها التطبيق يفضّل يذكّرك ويحسب غيابك لوحده.</p>
+      <p class="sub" style="margin-top:6px">${S.profile.onboarded ? 'لسه مفيش محاضرات في جدولك. أقدر أضيف جدول فرقتك تلقائيًا، أو ضيف محاضراتك بنفسك.' : 'خلينا نظبط التطبيق على مقاسك — ٤ أسئلة وأنا أعرف جدولك ومعملك ومواعيد امتحاناتك.'}</p>
       <div class="row" style="margin-top:14px">
-        <button class="btn" data-act="add-session">ضيف محاضرة</button>
-        <button class="btn ghost" data-act="open-settings">إعدادات الفرقة</button>
+        <button class="btn" data-act="onboarding">${S.profile.onboarded ? 'ظبّطني من الأول' : 'يلا نظبطه على مقاسي'}</button>
+        <button class="btn ghost" data-act="add-session">ضيف محاضرة</button>
       </div>
     </div>`;
   } else if (nx) {
@@ -813,6 +813,9 @@ function settingsSheet() {
       <button class="btn ghost" data-act="restore">استرجاع</button>
     </div>
     <input type="file" id="restoreFile" accept="application/json" hidden>
+    <p class="section-title">أسئلتي ليك</p>
+    <p class="small" style="margin-bottom:10px">لو غيّرت فرقتك أو مجموعتك، خلّيني أسألك من الأول وأظبط كل حاجة.</p>
+    <button class="btn ghost block" data-act="onboarding" style="margin-bottom:14px">غيّر إجاباتي من الأول</button>
     <p class="section-title">عن التطبيق</p>
     <div class="card tight">
       <div class="kv" style="margin-top:0"><span>الاسم</span><b>Leader</b></div>
@@ -956,6 +959,7 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'open-settings') settingsSheet();
   if (act === 'theory') { ui.theory = btn.dataset.id; renderExams(); }
+  if (act === 'onboarding') { closeSheet(); wizOpen(); }
   if (act === 'goto') { closeSheet(); go(btn.dataset.view); }
   if (act === 'import-timetable') importTimetable();
   if (act === 'save-settings') {
@@ -1011,6 +1015,105 @@ async function boot() {
   setInterval(() => { if (ui.view === 'today') renderToday(); }, 30000);
   setInterval(checkReminders, 30000);
   checkReminders();
+  if (!S.profile.onboarded) wizOpen();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
 boot();
+
+/* ================= onboarding wizard ================= */
+const WIZ = { step: 0, level: '1', bylaw: 'new', group: '', no: '', auto: true };
+
+function wizOpen() {
+  WIZ.step = 0;
+  WIZ.level = S.profile.level || '1';
+  WIZ.bylaw = S.profile.bylaw || 'new';
+  WIZ.group = S.profile.group || '';
+  WIZ.no = S.profile.studentNo || '';
+  WIZ.auto = true;
+  let el = document.getElementById('wizard');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'wizard';
+    el.className = 'wiz';
+    el.innerHTML = '<div class="wiz-card" id="wizCard"></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-wiz]');
+      if (!b) return;
+      wizAct(b.dataset.wiz, b.dataset.val);
+    });
+  }
+  el.classList.add('open');
+  wizRender();
+}
+function wizClose() { const el = document.getElementById('wizard'); if (el) el.classList.remove('open'); }
+function wizDots(at) {
+  return `<div class="wiz-dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i <= at ? 'on' : ''}"></i>`).join('')}</div>`;
+}
+function wizRender() {
+  const card = document.getElementById('wizCard');
+  if (!card) return;
+  const closeBtn = S.profile.onboarded ? '<button class="wiz-close" data-wiz="close" aria-label="إغلاق">✕</button>' : '';
+  let html = '';
+  if (WIZ.step === 0) {
+    html = `<h2>أهلاً 👋 أنا Leader</h2>
+      <p class="lead">٤ أسئلة صغيرة وأنا أظبطلك التطبيق على مقاسك: جدولك، معملك، ومواعيد امتحاناتك. مش هتدور على حاجة بنفسك.</p>
+      <div class="opts">
+        <div class="opt" aria-pressed="true"><div><div class="t">٤ أسئلة · أقل من دقيقة</div><div class="s">تقدر تغيّر أي إجابة بعدين من الإعدادات</div></div><span class="tick">✓</span></div>
+      </div>
+      <div class="wiz-actions"><button class="btn block" data-wiz="next">يلا نبدأ</button></div>`;
+  } else if (WIZ.step === 1) {
+    html = `<h2>أنت في أي فرقة؟</h2><p class="lead">دلوقتي التطبيق فيه المستوى الأول والتاني.</p>
+      <div class="opts">
+        <button class="opt" data-wiz="level" data-val="1" aria-pressed="${WIZ.level === '1'}"><div><div class="t">الفرقة الأولى</div><div class="s">مستوى أول</div></div><span class="tick">✓</span></button>
+        <button class="opt" data-wiz="level" data-val="2" aria-pressed="${WIZ.level === '2'}"><div><div class="t">الفرقة التانية</div><div class="s">مستوى تاني</div></div><span class="tick">✓</span></button>
+      </div>
+      <div class="wiz-actions"><button class="btn ghost" data-wiz="back">رجوع</button><button class="btn" data-wiz="next">التالي</button></div>`;
+  } else if (WIZ.step === 2) {
+    html = `<h2>بتمتحن بأنهي لائحة؟</h2><p class="lead">المواعيد والمقررات بتختلف. لو مش متأكد اختار الجديدة — دي لائحة ٢٠٢٥ للمستجدين.</p>
+      <div class="opts">
+        <button class="opt" data-wiz="bylaw" data-val="new" aria-pressed="${WIZ.bylaw === 'new'}"><div><div class="t">اللائحة الجديدة</div><div class="s">امتحانات ٩:٣٠ – ١١:٣٠ ص</div></div><span class="tick">✓</span></button>
+        <button class="opt" data-wiz="bylaw" data-val="old" aria-pressed="${WIZ.bylaw === 'old'}"><div><div class="t">اللائحة القديمة</div><div class="s">امتحانات ١٢ – ٢ ظ</div></div><span class="tick">✓</span></button>
+      </div>
+      <div class="wiz-actions"><button class="btn ghost" data-wiz="back">رجوع</button><button class="btn" data-wiz="next">التالي</button></div>`;
+  } else if (WIZ.step === 3) {
+    html = `<h2>مجموعتك إيه؟</h2><p class="lead">مكتوبة في جدول الكلية أو في كشف المجموعات.</p>
+      <div class="chips-grid">${['A', 'B', 'C', 'D', 'E'].map(g => `<button class="chip-lg" data-wiz="group" data-val="${g}" aria-pressed="${WIZ.group === g}">${g}</button>`).join('')}</div>
+      <div class="wiz-actions"><button class="btn ghost" data-wiz="back">رجوع</button><button class="btn" data-wiz="next">التالي</button></div>`;
+  } else {
+    html = `<h2>رقمك في كشف الكلية؟</h2><p class="lead">برقمك أعرف معملك وامتحان الفيزياء في أنهي أسبوع. مش بنطلب رقم قومي ولا بنحفظه.</p>
+      <div class="field" style="margin-top:14px"><label>الرقم في الكشف</label><input type="tel" id="wizNo" inputmode="numeric" placeholder="مثال: 1250" value="${esc(WIZ.no)}"></div>
+      <div class="switch"><span>ظبّط جدولي الأسبوعي تلقائيًا</span><input type="checkbox" id="wizAuto" ${WIZ.auto ? 'checked' : ''}></div>
+      <div class="wiz-actions"><button class="btn ghost" data-wiz="back">رجوع</button><button class="btn" data-wiz="finish">خلّص وظبّطلي</button></div>`;
+  }
+  card.innerHTML = `<div class="wiz-top">${wizDots(WIZ.step)}${closeBtn}</div>` + html;
+}
+function wizAct(act, val) {
+  if (act === 'close') return wizClose();
+  if (act === 'back') { WIZ.step = Math.max(0, WIZ.step - 1); return wizRender(); }
+  if (act === 'level') { WIZ.level = val; return wizRender(); }
+  if (act === 'bylaw') { WIZ.bylaw = val; return wizRender(); }
+  if (act === 'group') { WIZ.group = val; return wizRender(); }
+  if (act === 'next') {
+    if (WIZ.step === 3 && !WIZ.group) { toast('اختار مجموعتك الأول'); return; }
+    WIZ.step = Math.min(4, WIZ.step + 1);
+    return wizRender();
+  }
+  if (act === 'finish') {
+    const noEl = document.getElementById('wizNo');
+    const autoEl = document.getElementById('wizAuto');
+    S.profile.level = WIZ.level;
+    S.profile.bylaw = WIZ.bylaw;
+    S.profile.group = WIZ.group;
+    S.profile.studentNo = noEl ? (noEl.value || '').replace(/[^0-9]/g, '') : S.profile.studentNo;
+    S.profile.onboarded = true;
+    ui.level = S.profile.level;
+    ui.theory = null;
+    save();
+    if (autoEl && autoEl.checked && S.profile.level === '1') importTimetable();
+    wizClose();
+    go('today');
+    render();
+    toast('تمام — التطبيق اتظبط على مقاسك');
+  }
+}
