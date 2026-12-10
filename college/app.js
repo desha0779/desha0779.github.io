@@ -113,9 +113,20 @@ async function loadTimetable() {
     if (cached) TT = JSON.parse(cached);
   }
 }
+function levelTT() {
+  if (!TT) return null;
+  if (S.profile.level === '2' && TT.level2) {
+    return { groups: TT.level2.groups, label: 'المستوى الثاني', note: TT.level2.note, source: (TT.meta2 && TT.meta2.source) || TT.meta.source, allGroups: [] };
+  }
+  if (S.profile.level === '1') {
+    return { groups: TT.groups, label: 'المستوى الأول', note: TT.meta.note, source: TT.meta.source, allGroups: TT.allGroups || [] };
+  }
+  return null;
+}
 function groupEntries() {
-  if (!TT || S.profile.level !== '1' || !S.profile.group || !TT.groups[S.profile.group]) return null;
-  return TT.groups[S.profile.group];
+  const L = levelTT();
+  if (!L || !S.profile.group || !L.groups[S.profile.group]) return null;
+  return L.groups[S.profile.group];
 }
 function importTimetable() {
   const g = groupEntries();
@@ -134,17 +145,17 @@ function importTimetable() {
   save(); render(); toast(n ? `اتضافت ${n} محاضرة للجدول` : 'الجدول متسجل بالفعل');
 }
 function renderOfficialTimetable() {
-  if (S.profile.level !== '1') {
+  const L = levelTT();
+  if (!L) {
     return `<div class="empty">
-      <b>جدول المستوى التاني الأسبوعي لسه ماوصلنيش.</b><br>
-      مواعيد امتحانات النظري للفرقة التانية موجودة في تاب «امتحانات» — والجدول الأسبوعي هيتضاف أول ما الكلية تنزله.
-      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-act="goto" data-view="exams">امتحانات الفرقة التانية</button></div>
+      <b>الجدول الأسبوعي للفرقة دي لسه ماوصلنيش.</b><br>
+      التطبيق دلوقتي فيه جداول المستوى الأول والتاني — ابعت صورة جدول فرقتك وأنا أضيفه.
     </div>`;
   }
   const g = groupEntries();
   if (!g) {
     return `<div class="empty">
-      <b>الجدول الرسمي للفرقة الأولى موجود جوه التطبيق.</b><br>
+      <b>الجدول الرسمي ل${esc(L.label)} موجود جوه التطبيق.</b><br>
       اختار مجموعتك (A – E) من الإعدادات وأنا أوريك جدولك بالظبط — وفي زرار يحوله لجدولك الشخصي عشان التنبيهات والغياب يشتغلوا.
       <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="open-settings">اختار مجموعتك</button></div>
     </div>`;
@@ -158,7 +169,7 @@ function renderOfficialTimetable() {
         ${e.flag ? `<p class="small" style="margin-top:4px">⚠ ${esc(e.flag)}</p>` : ''}
       </div></div>`).join('') + `</div>`;
   }).join('');
-  const all = (TT.allGroups || []).map(e => `<div class="sess">
+  const all = (L.allGroups || []).map(e => `<div class="sess">
       <div class="time-col"><b>${esc(fmtTime(e.start))}</b><span>حتى ${esc(fmtTime(e.end))}</span></div>
       <div class="sess-body"><h4>${esc(e.subject)}</h4>
         <div class="meta"><span class="pill prac">معمل</span><span>${esc(e.place)}</span></div>
@@ -166,10 +177,11 @@ function renderOfficialTimetable() {
       </div></div>`).join('');
   return `<div class="card tight" style="margin-bottom:10px">
       <div class="card-head"><div><h3 style="font-size:15.5px">جدولك الرسمي — مجموعة ${esc(S.profile.group)}</h3>
-        <p class="sub">المستوى الأول · الفصل الأول 2026/2027</p></div>
+        <p class="sub">${esc(L.label)} · الفصل الأول 2026/2027</p></div>
         <button class="btn soft sm" data-act="import-timetable">استخدمه كجدولي</button></div>
     </div>` + rows + (all ? `<p class="section-title">الثلاثاء (معامل — كل المجموعات)</p><div class="stack">${all}</div>` : '') +
-    `<p class="small" style="margin-top:12px">المصدر: ${esc(TT.meta.source)}.</p>`;
+    `<p class="small" style="margin-top:12px">المصدر: ${esc(L.source)}.</p>` +
+    (L.note ? `<p class="small" style="margin-top:6px">${esc(L.note)}</p>` : '');
 }
 
 async function loadTheory() {
@@ -778,7 +790,7 @@ function settingsSheet() {
     <div class="field"><label>البرنامج (للفرقة التالتة والرابعة)</label>
       <select id="p_program"><option value="">—</option>${progs.map(x => `<option ${x === p.program ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
     <div class="field"><label>رقمك في كشف الكلية</label><input type="tel" id="p_no" inputmode="numeric" placeholder="مثال: 1250" value="${esc(p.studentNo || '')}"></div>
-    <div class="field"><label>المجموعة في جدول الفرقة الأولى</label>
+    <div class="field"><label>مجموعتك في الجدول الأسبوعي</label>
       <select id="p_group"><option value="">—</option>${['A', 'B', 'C', 'D', 'E', 'اللائحة القديمة'].map(g => `<option value="${esc(g)}" ${g === p.group ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></div>
     <div class="field"><label>اللائحة اللي بتمتحن بيها</label>
       <select id="p_bylaw">
