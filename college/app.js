@@ -356,7 +356,7 @@ $$('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.goto)));
 
 function render() {
   const line = LEVELS[S.profile.level] + (S.profile.program ? ' — ' + S.profile.program : '');
-  $('#profileLine').textContent = line;
+  $('#profileLine').textContent = line + ' · Leader';
   if (ui.view === 'today') renderToday();
   if (ui.view === 'schedule') renderSchedule();
   if (ui.view === 'attendance') renderAttendance();
@@ -801,6 +801,12 @@ function settingsSheet() {
       <button class="btn ghost" data-act="restore">استرجاع</button>
     </div>
     <input type="file" id="restoreFile" accept="application/json" hidden>
+    <p class="section-title">عن التطبيق</p>
+    <div class="card tight">
+      <div class="kv" style="margin-top:0"><span>الاسم</span><b>Leader</b></div>
+      <div class="kv"><span>من إنشاء</span><b>Mustafa Mahmoud Attia</b></div>
+      <p class="small" style="margin-top:6px">تطبيق طالب لكلية الزراعة جامعة دمنهور — المستوى الأول والتاني.</p>
+    </div>
     <p class="section-title">المصادر</p>
     <div class="card tight">
       <p class="small">المنهج وأكواد المقررات والأقسام: ${esc(CUR ? CUR.meta.source : 'اللائحة الرسمية')} — <a href="${esc(CUR ? CUR.meta.sourceUrl : '#')}" target="_blank" rel="noopener">الملف الرسمي</a>.</p>
