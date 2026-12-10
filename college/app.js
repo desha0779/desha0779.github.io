@@ -18,7 +18,7 @@ const ROLES = ['أستاذ', 'أستاذ مساعد', 'مدرس', 'مدرس مس
 
 const KEY = 'zra3a.state.v1';
 const DEFAULTS = {
-  profile: { level: '1', program: null, termStart: '', termEnd: '', studentNo: '' },
+  profile: { level: '1', program: null, termStart: '', termEnd: '', studentNo: '', group: '' },
   sessions: [],
   attendance: {},
   staff: [],
@@ -29,6 +29,7 @@ const DEFAULTS = {
 let S = load();
 let CUR = null;
 let EX = null;
+let TT = null;
 let CUR_INDEX = new Map();
 let ui = { view: 'today', day: todayIdx(), level: '1', sem: '1', program: null, search: '', dept: '' };
 
@@ -99,6 +100,68 @@ async function loadExams() {
     const cached = localStorage.getItem('zra3a.exams');
     if (cached) EX = JSON.parse(cached);
   }
+}
+
+async function loadTimetable() {
+  try {
+    const res = await fetch('timetable.json', { cache: 'no-cache' });
+    TT = await res.json();
+    localStorage.setItem('zra3a.timetable', JSON.stringify(TT));
+  } catch (e) {
+    const cached = localStorage.getItem('zra3a.timetable');
+    if (cached) TT = JSON.parse(cached);
+  }
+}
+function groupEntries() {
+  if (!TT || !S.profile.group || !TT.groups[S.profile.group]) return null;
+  return TT.groups[S.profile.group];
+}
+function importTimetable() {
+  const g = groupEntries();
+  if (!g) { toast('اختار مجموعتك الأول من الإعدادات'); return; }
+  let n = 0;
+  Object.keys(g).forEach(day => {
+    const di = DAYS.indexOf(day);
+    if (di < 0) return;
+    g[day].forEach(e => {
+      const dup = S.sessions.some(s => s.code === e.code && Number(s.day) === di && s.start === e.start);
+      if (dup) return;
+      S.sessions.push({ id: uid(), code: e.code || '', title: e.subject, kind: 'lecture', day: String(di), start: e.start, end: e.end, place: e.place, group: S.profile.group });
+      n++;
+    });
+  });
+  save(); render(); toast(n ? `اتضافت ${n} محاضرة للجدول` : 'الجدول متسجل بالفعل');
+}
+function renderOfficialTimetable() {
+  const g = groupEntries();
+  if (!g) {
+    return `<div class="empty">
+      <b>الجدول الرسمي للفرقة الأولى موجود جوه التطبيق.</b><br>
+      اختار مجموعتك (A – E) من الإعدادات وأنا أوريك جدولك بالظبط — وفي زرار يحوله لجدولك الشخصي عشان التنبيهات والغياب يشتغلوا.
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="open-settings">اختار مجموعتك</button></div>
+    </div>`;
+  }
+  const rows = Object.keys(g).map(day => {
+    const list = g[day].slice().sort((a, b) => a.start.localeCompare(b.start));
+    return `<p class="section-title">${esc(day)}</p><div class="stack">` + list.map(e => `<div class="sess">
+      <div class="time-col"><b>${esc(fmtTime(e.start))}</b><span>${esc(fmtTime(e.end))}</span></div>
+      <div class="sess-body"><h4>${esc(e.subject)}</h4>
+        <div class="meta"><span class="pill lect">نظري/تطبيقات</span><span>${esc(e.place)}</span></div>
+        ${e.flag ? `<p class="small" style="margin-top:4px">⚠ ${esc(e.flag)}</p>` : ''}
+      </div></div>`).join('') + `</div>`;
+  }).join('');
+  const all = (TT.allGroups || []).map(e => `<div class="sess">
+      <div class="time-col"><b>${esc(fmtTime(e.start))}</b><span>حتى ${esc(fmtTime(e.end))}</span></div>
+      <div class="sess-body"><h4>${esc(e.subject)}</h4>
+        <div class="meta"><span class="pill prac">معمل</span><span>${esc(e.place)}</span></div>
+        <p class="small" style="margin-top:4px">${esc(e.day)} · ${esc(e.flag || '')}</p>
+      </div></div>`).join('');
+  return `<div class="card tight" style="margin-bottom:10px">
+      <div class="card-head"><div><h3 style="font-size:15.5px">جدولك الرسمي — مجموعة ${esc(S.profile.group)}</h3>
+        <p class="sub">المستوى الأول · الفصل الأول 2026/2027</p></div>
+        <button class="btn soft sm" data-act="import-timetable">استخدمه كجدولي</button></div>
+    </div>` + rows + (all ? `<p class="section-title">الثلاثاء (معامل — كل المجموعات)</p><div class="stack">${all}</div>` : '') +
+    `<p class="small" style="margin-top:12px">المصدر: ${esc(TT.meta.source)}.</p>`;
 }
 
 function daysLeft(dateStr) {
@@ -196,7 +259,23 @@ function renderExams() {
     `<p class="section-title">تسليمات مهمة</p><div class="stack">${deadlines}</div>` +
     `<p class="section-title">ملاحظات</p><div class="stack">${notes}</div>` +
     `<p class="section-title">روابط</p><div class="stack">${links}</div>` +
+    admissionBlock() +
     `<p class="small" style="margin-top:14px">المصدر: ${esc(EX.meta.source)}. راجع إعلان الكلية قبل أي قرار.</p>`;
+}
+
+function admissionBlock() {
+  if (!TT || !TT.admission) return '';
+  const a = TT.admission, m = a.medical || {};
+  return `<p class="section-title">${esc(a.title)}</p>
+    <div class="card tight"><ul class="clean">${(a.documents || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+    ${a.copiesNote ? `<p class="small" style="margin-top:8px">${esc(a.copiesNote)}</p>` : ''}</div>
+    <div class="card tight" style="margin-top:10px"><h3 style="font-size:15px">الكشف الطبي</h3>
+      ${m.place ? `<div class="kv"><span>المكان</span><b>${esc(m.place)}</b></div>` : ''}
+      ${m.hours ? `<div class="kv"><span>المواعيد</span><b>${esc(m.hours)}</b></div>` : ''}
+      ${m.fee ? `<div class="kv"><span>الرسوم</span><b>${esc(m.fee)}</b></div>` : ''}
+      ${(m.steps || []).length ? `<ul class="clean" style="margin-top:8px">${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      ${m.note ? `<p class="small" style="margin-top:8px">${esc(m.note)}</p>` : ''}
+    </div>`;
 }
 
 function courseTitle(code) {
@@ -332,6 +411,10 @@ function sessionRow(s, dateISO, withMark) {
 function renderSchedule() {
   $('#dayChips').innerHTML = DAYS.map((d, i) =>
     `<button class="chip" data-act="day" data-day="${i}" aria-pressed="${i === ui.day}">${d}</button>`).join('');
+  if (!S.sessions.length && TT) {
+    $('#scheduleList').innerHTML = `<div class="row" style="margin:6px 0 10px"><button class="btn" data-act="add-session">+ ضيف محاضرة</button></div>` + renderOfficialTimetable();
+    return;
+  }
   const list = sessionsOfDay(ui.day);
   const head = `<div class="row" style="margin:6px 0 10px">
       <button class="btn" data-act="add-session">+ ضيف محاضرة</button>
@@ -634,6 +717,8 @@ function settingsSheet() {
     <div class="field"><label>البرنامج (للفرقة التالتة والرابعة)</label>
       <select id="p_program"><option value="">—</option>${progs.map(x => `<option ${x === p.program ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
     <div class="field"><label>رقمك في كشف الكلية</label><input type="tel" id="p_no" inputmode="numeric" placeholder="مثال: 1250" value="${esc(p.studentNo || '')}"></div>
+    <div class="field"><label>المجموعة في جدول الفرقة الأولى</label>
+      <select id="p_group"><option value="">—</option>${['A', 'B', 'C', 'D', 'E', 'اللائحة القديمة'].map(g => `<option value="${esc(g)}" ${g === p.group ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></div>
     <div class="grid2">
       <div class="field"><label>بداية الترم</label><input type="date" id="p_start" value="${esc(p.termStart)}"></div>
       <div class="field"><label>نهاية الترم</label><input type="date" id="p_end" value="${esc(p.termEnd)}"></div>
@@ -786,10 +871,12 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'open-settings') settingsSheet();
   if (act === 'goto') { closeSheet(); go(btn.dataset.view); }
+  if (act === 'import-timetable') importTimetable();
   if (act === 'save-settings') {
     S.profile.level = $('#p_level').value;
     S.profile.program = $('#p_program').value || null;
     S.profile.studentNo = ($('#p_no').value || '').replace(/[^0-9]/g, '');
+    S.profile.group = $('#p_group') ? $('#p_group').value : '';
     S.profile.termStart = $('#p_start').value;
     S.profile.termEnd = $('#p_end').value;
     S.settings.reminderMin = Number($('#p_rem').value);
@@ -829,7 +916,7 @@ $('#btnSettings').addEventListener('click', settingsSheet);
 
 /* ---------------- boot ---------------- */
 async function boot() {
-  await Promise.all([loadCurriculum(), loadExams()]);
+  await Promise.all([loadCurriculum(), loadExams(), loadTimetable()]);
   ui.level = S.profile.level;
   ui.program = S.profile.program;
   render();
