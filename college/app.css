@@ -157,6 +157,7 @@ main{padding:14px 14px 8px;max-width:720px;margin:0 auto}
 .tab[aria-selected="true"] svg{stroke-width:2.1}
 
 /* ---------- sheet ---------- */
+.sheet[hidden],.sheet-backdrop[hidden],.toast[hidden],#backdrop[hidden]{display:none!important}
 .sheet-backdrop{position:fixed;inset:0;background:rgba(16,30,22,.42);z-index:50;animation:fade .15s ease}
 .sheet{
   position:fixed;z-index:60;left:0;right:0;bottom:0;
