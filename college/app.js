@@ -416,7 +416,7 @@ function renderToday() {
     hero = `<div class="card hero">
       <p class="sub">${esc(dateLine)}</p>
       <h2 style="margin-top:6px">أهلاً 👋</h2>
-      <p class="sub" style="margin-top:6px">${S.profile.onboarded ? 'لسه مفيش محاضرات في جدولك. أقدر أضيف جدول فرقتك تلقائيًا، أو ضيف محاضراتك بنفسك.' : 'خلينا نظبط التطبيق على مقاسك — ٤ أسئلة وأنا أعرف جدولك ومعملك ومواعيد امتحاناتك.'}</p>
+      <p class="sub" style="margin-top:6px">${S.profile.onboarded ? 'لسه مفيش محاضرات في جدولك. أقدر أضيف جدول فرقتك تلقائيًا، أو ضيف محاضراتك بنفسك.' : 'خلينا نظبط التطبيق على مقاسك — ٣ أسئلة وأنا أعرف جدولك ومجموعتك ومواعيد امتحاناتك.'}</p>
       <div class="row" style="margin-top:14px">
         <button class="btn" data-act="onboarding">${S.profile.onboarded ? 'ظبّطني من الأول' : 'يلا نظبطه على مقاسي'}</button>
         <button class="btn ghost" data-act="add-session">ضيف محاضرة</button>
@@ -1048,7 +1048,7 @@ function wizOpen() {
 }
 function wizClose() { const el = document.getElementById('wizard'); if (el) el.classList.remove('open'); }
 function wizDots(at) {
-  return `<div class="wiz-dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i <= at ? 'on' : ''}"></i>`).join('')}</div>`;
+  return `<div class="wiz-dots">${[0, 1, 2, 3].map(i => `<i class="${i <= at ? 'on' : ''}"></i>`).join('')}</div>`;
 }
 function wizRender() {
   const card = document.getElementById('wizCard');
@@ -1057,9 +1057,9 @@ function wizRender() {
   let html = '';
   if (WIZ.step === 0) {
     html = `<h2>أهلاً 👋 أنا Leader</h2>
-      <p class="lead">٤ أسئلة صغيرة وأنا أظبطلك التطبيق على مقاسك: جدولك، معملك، ومواعيد امتحاناتك. مش هتدور على حاجة بنفسك.</p>
+      <p class="lead">٣ أسئلة صغيرة وأنا أظبطلك التطبيق على مقاسك: جدولك، مجموعتك، ومواعيد امتحاناتك. مش هتدور على حاجة بنفسك.</p>
       <div class="opts">
-        <div class="opt" aria-pressed="true"><div><div class="t">٤ أسئلة · أقل من دقيقة</div><div class="s">تقدر تغيّر أي إجابة بعدين من الإعدادات</div></div><span class="tick">✓</span></div>
+        <div class="opt" aria-pressed="true"><div><div class="t">٣ أسئلة · أقل من دقيقة</div><div class="s">تقدر تغيّر أي إجابة بعدين من الإعدادات</div></div><span class="tick">✓</span></div>
       </div>
       <div class="wiz-actions"><button class="btn block" data-wiz="next">يلا نبدأ</button></div>`;
   } else if (WIZ.step === 1) {
@@ -1079,11 +1079,7 @@ function wizRender() {
   } else if (WIZ.step === 3) {
     html = `<h2>مجموعتك إيه؟</h2><p class="lead">مكتوبة في جدول الكلية أو في كشف المجموعات.</p>
       <div class="chips-grid">${['A', 'B', 'C', 'D', 'E'].map(g => `<button class="chip-lg" data-wiz="group" data-val="${g}" aria-pressed="${WIZ.group === g}">${g}</button>`).join('')}</div>
-      <div class="wiz-actions"><button class="btn ghost" data-wiz="back">رجوع</button><button class="btn" data-wiz="next">التالي</button></div>`;
-  } else {
-    html = `<h2>رقمك في كشف الكلية؟</h2><p class="lead">برقمك أعرف معملك وامتحان الفيزياء في أنهي أسبوع. مش بنطلب رقم قومي ولا بنحفظه.</p>
-      <div class="field" style="margin-top:14px"><label>الرقم في الكشف</label><input type="tel" id="wizNo" inputmode="numeric" placeholder="مثال: 1250" value="${esc(WIZ.no)}"></div>
-      <div class="switch"><span>ظبّط جدولي الأسبوعي تلقائيًا</span><input type="checkbox" id="wizAuto" ${WIZ.auto ? 'checked' : ''}></div>
+      <div class="switch" style="margin-top:16px"><span>ظبّط جدولي الأسبوعي تلقائيًا</span><input type="checkbox" id="wizAuto" ${WIZ.auto ? 'checked' : ''}></div>
       <div class="wiz-actions"><button class="btn ghost" data-wiz="back">رجوع</button><button class="btn" data-wiz="finish">خلّص وظبّطلي</button></div>`;
   }
   card.innerHTML = `<div class="wiz-top">${wizDots(WIZ.step)}${closeBtn}</div>` + html;
@@ -1096,16 +1092,14 @@ function wizAct(act, val) {
   if (act === 'group') { WIZ.group = val; return wizRender(); }
   if (act === 'next') {
     if (WIZ.step === 3 && !WIZ.group) { toast('اختار مجموعتك الأول'); return; }
-    WIZ.step = Math.min(4, WIZ.step + 1);
+    WIZ.step = Math.min(3, WIZ.step + 1);
     return wizRender();
   }
   if (act === 'finish') {
-    const noEl = document.getElementById('wizNo');
     const autoEl = document.getElementById('wizAuto');
     S.profile.level = WIZ.level;
     S.profile.bylaw = WIZ.bylaw;
     S.profile.group = WIZ.group;
-    S.profile.studentNo = noEl ? (noEl.value || '').replace(/[^0-9]/g, '') : S.profile.studentNo;
     S.profile.onboarded = true;
     ui.level = S.profile.level;
     ui.theory = null;
