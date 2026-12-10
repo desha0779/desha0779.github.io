@@ -142,7 +142,7 @@ main{padding:14px 14px 8px;max-width:720px;margin:0 auto}
 /* ---------- tabbar ---------- */
 .tabbar{
   position:fixed;bottom:0;left:0;right:0;z-index:40;
-  display:grid;grid-template-columns:repeat(5,1fr);
+  display:grid;grid-template-columns:repeat(6,1fr);
   background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);
   padding:6px 4px calc(6px + env(safe-area-inset-bottom));
@@ -151,7 +151,8 @@ main{padding:14px 14px 8px;max-width:720px;margin:0 auto}
   border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;
   font-size:11px;color:#8b968f;padding:6px 2px;cursor:pointer;border-radius:12px
 }
-.tab svg{width:23px;height:23px}
+.tab svg{width:22px;height:22px}
+.tab span{font-size:10.5px}
 .tab[aria-selected="true"]{color:var(--g)}
 .tab[aria-selected="true"] svg{stroke-width:2.1}
 

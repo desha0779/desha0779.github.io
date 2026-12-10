@@ -18,7 +18,7 @@ const ROLES = ['أستاذ', 'أستاذ مساعد', 'مدرس', 'مدرس مس
 
 const KEY = 'zra3a.state.v1';
 const DEFAULTS = {
-  profile: { level: '1', program: null, termStart: '', termEnd: '' },
+  profile: { level: '1', program: null, termStart: '', termEnd: '', studentNo: '' },
   sessions: [],
   attendance: {},
   staff: [],
@@ -28,6 +28,7 @@ const DEFAULTS = {
 
 let S = load();
 let CUR = null;
+let EX = null;
 let CUR_INDEX = new Map();
 let ui = { view: 'today', day: todayIdx(), level: '1', sem: '1', program: null, search: '', dept: '' };
 
@@ -89,6 +90,115 @@ async function loadCurriculum() {
     (p.levels[lv][k] || []).forEach(c => all.push(Object.assign({ level: lv, sem: k, program: p.name }, c))))));
   all.forEach(c => { if (!CUR_INDEX.has(c.code)) CUR_INDEX.set(c.code, c); });
 }
+async function loadExams() {
+  try {
+    const res = await fetch('exams.json', { cache: 'no-cache' });
+    EX = await res.json();
+    localStorage.setItem('zra3a.exams', JSON.stringify(EX));
+  } catch (e) {
+    const cached = localStorage.getItem('zra3a.exams');
+    if (cached) EX = JSON.parse(cached);
+  }
+}
+
+function daysLeft(dateStr) {
+  const d = parseISO(dateStr); const t = new Date();
+  return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000);
+}
+function groupOf(no) {
+  const n = Number(no);
+  if (!n) return null;
+  return n <= 1100
+    ? { key: 'odd', label: 'الأسبوع الفردي', range: 'الأرقام من 1 إلى 1100' }
+    : { key: 'even', label: 'الأسبوع الزوجي', range: 'الأرقام من 1101 لآخر الكشف' };
+}
+function labSlot(lab, no) {
+  const n = Number(no);
+  if (!n) return null;
+  for (const row of lab.rows) {
+    for (let i = 0; i < row.ranges.length; i++) {
+      if (n >= row.ranges[i][0] && n <= row.ranges[i][1]) return { time: row.time, place: lab.columns[i] };
+    }
+  }
+  return null;
+}
+function upcomingExams() {
+  if (!EX) return [];
+  return EX.exams.filter(e => daysLeft(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function renderExams() {
+  if (!EX) { $('#examsTop').innerHTML = '<div class="empty">بجيب بيانات الامتحانات…</div>'; $('#examsList').innerHTML = ''; return; }
+  const up = upcomingExams();
+  const next = up.length ? up[0] : null;
+  let hero;
+  if (next) {
+    const dl = daysLeft(next.date);
+    const sameDay = up.filter(e => e.date === next.date);
+    const when = dl === 0 ? 'النهاردة' : dl === 1 ? 'بكرة' : dl === 2 ? 'بعد بكرة' : `بعد ${dl} يوم`;
+    hero = `<div class="card hero">
+      <p class="sub">أقرب امتحان · ${esc(next.day)} ${esc(fmtDate(parseISO(next.date)))}</p>
+      <h2 style="margin-top:4px">${sameDay.map(e => esc(e.subject)).join(' + ')}</h2>
+      <p class="sub" style="margin-top:2px">${sameDay.map(e => esc(e.kind) + (e.note ? ' — ' + esc(e.note) : '')).join(' · ')}</p>
+      <div class="big" style="margin-top:10px">${esc(when)}</div>
+    </div>`;
+  } else {
+    hero = `<div class="card hero"><h2>مفيش امتحانات جاية مسجلة</h2><p class="sub" style="margin-top:4px">الجدول الحالي بيغطي امتحانات العملي والشفوي من 13 إلى 22 ديسمبر.</p></div>`;
+  }
+
+  const g = groupOf(S.profile.studentNo);
+  const studentCard = `<div class="card" style="margin-top:12px">
+    <div class="card-head"><div><h3>رقمك في الكشف</h3>
+      <p class="sub">${S.profile.studentNo ? 'رقمك: ' + esc(S.profile.studentNo) + (g ? ' · ' + esc(g.label) : '') : 'ضيف رقمك عشان أعرف مجموعتك (فردي/زوجي) ومعملك.'}</p></div>
+      <button class="btn soft sm" data-act="open-settings">${S.profile.studentNo ? 'تعديل' : 'ضيف الرقم'}</button></div>
+    ${g ? `<p class="sub" style="margin-top:8px">${esc(g.range)} — يعني امتحان الفيزياء والكيمياء الفيزيائية بيختلف حسب مجموعتك.</p>` : ''}
+  </div>`;
+
+  let labs = '';
+  if (g) {
+    labs = `<p class="section-title">معملك</p><div class="stack">` + EX.labs.map(lab => {
+      const slot = labSlot(lab, S.profile.studentNo);
+      return `<div class="card tight">
+        <div class="card-head"><div><h3 style="font-size:15.5px">${esc(lab.title)}</h3><p class="sub">${esc(lab.when)}</p></div>
+        ${slot ? `<span class="pill">${esc(slot.place)}</span>` : `<span class="pill grey">مش في النطاق</span>`}</div>
+        ${slot ? `<div class="kv" style="margin-top:8px"><span>الميعاد</span><b>${esc(slot.time)}</b></div>` : `<p class="small" style="margin-top:6px">رقمك مش داخل في الجدول ده (بيغطي نطاقات محددة).</p>`}
+      </div>`;
+    }).join('') + `</div>`;
+  }
+
+  const examRows = EX.exams.map(e => {
+    const dl = daysLeft(e.date);
+    const badge = dl < 0 ? '<span class="pill grey">خلص</span>' : dl === 0 ? '<span class="pill bad">النهاردة</span>' : dl === 1 ? '<span class="pill warn">بكرة</span>' : `<span class="pill">بعد ${dl} يوم</span>`;
+    return `<div class="sess" style="opacity:${dl < 0 ? .55 : 1}">
+      <div class="time-col"><b>${esc(fmtDate(parseISO(e.date)))}</b><span>${esc(e.day)}</span></div>
+      <div class="sess-body"><h4>${esc(e.subject)}</h4>
+        <div class="meta"><span>${esc(e.kind)}</span>${e.note ? `<span class="pill grey">${esc(e.note)}</span>` : ''}</div></div>
+      ${badge}</div>`;
+  }).join('');
+
+  const deadlines = EX.deadlines.map(d => {
+    const dl = d.due ? daysLeft(d.due) : null;
+    const when = dl === null ? '' : dl < 0 ? 'فات' : dl === 0 ? 'النهاردة' : dl === 1 ? 'بكرة' : `بعد ${dl} يوم`;
+    return `<div class="card tight" style="border-color:${d.severity === 'critical' ? '#eec4c5' : '#f0dcc0'}">
+      <div class="card-head"><div><h3 style="font-size:15px">${esc(d.title)}</h3>
+        <p class="sub">${esc(d.note)}</p></div>${when ? `<span class="pill ${d.severity === 'critical' ? 'bad' : 'warn'}">${esc(when)}</span>` : ''}</div>
+    </div>`;
+  }).join('');
+
+  const notes = EX.notes.map(n => `<div class="card tight"><h3 style="font-size:15px">${esc(n.title)}</h3><p class="sub" style="margin-top:4px">${esc(n.body)}</p></div>`).join('');
+  const links = EX.links.map(l => `<a class="course" href="${esc(l.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h4>${esc(l.title)}</h4><span class="chev">›</span></a>`).join('');
+
+  $('#examsTop').innerHTML = hero + studentCard;
+  $('#examsList').innerHTML =
+    labs +
+    `<p class="section-title">جدول امتحانات العملي والشفوي</p><div class="stack">${examRows}</div>` +
+    `<p class="small" style="margin-top:10px">${esc(EX.examRules.evenWeeks)} · ${esc(EX.examRules.oddWeeks)}</p>` +
+    `<p class="section-title">تسليمات مهمة</p><div class="stack">${deadlines}</div>` +
+    `<p class="section-title">ملاحظات</p><div class="stack">${notes}</div>` +
+    `<p class="section-title">روابط</p><div class="stack">${links}</div>` +
+    `<p class="small" style="margin-top:14px">المصدر: ${esc(EX.meta.source)}. راجع إعلان الكلية قبل أي قرار.</p>`;
+}
+
 function courseTitle(code) {
   const c = CUR_INDEX.get(code);
   return c ? c.title : (S.sessions.find(s => s.code === code) || {}).title || 'مادة';
@@ -112,6 +222,7 @@ function render() {
   if (ui.view === 'attendance') renderAttendance();
   if (ui.view === 'curriculum') renderCurriculum();
   if (ui.view === 'staff') renderStaff();
+  if (ui.view === 'exams') renderExams();
 }
 
 /* ---------------- sessions ---------------- */
@@ -173,7 +284,19 @@ function renderToday() {
     hero = `<div class="card hero"><p class="sub">${esc(dateLine)}</p><h2 style="margin-top:6px">مفيش محاضرات مسجّلة الأسبوع ده</h2><p class="sub" style="margin-top:4px">راجع الجدول أو ضيف محاضرة.</p></div>`;
   }
 
-  $('#todayTop').innerHTML = hero;
+  let examAlert = '';
+  const up = upcomingExams();
+  if (up.length && daysLeft(up[0].date) <= 3) {
+    const n = up[0]; const dl = daysLeft(n.date);
+    const same = up.filter(e => e.date === n.date);
+    examAlert = `<div class="note warn" style="margin-top:12px">
+      <b>امتحان ${dl === 0 ? 'النهاردة' : dl === 1 ? 'بكرة' : 'بعد بكرة'}:</b> ${esc(same.map(e => e.subject + ' (' + e.kind + ')').join(' + '))}
+      — ${esc(n.day)} ${esc(fmtDate(parseISO(n.date)))}.
+      <button class="btn soft sm" style="margin-top:8px" data-act="goto" data-view="exams">كل الامتحانات</button>
+    </div>`;
+  }
+
+  $('#todayTop').innerHTML = hero + examAlert;
 
   if (!list.length) {
     $('#todayList').innerHTML = S.sessions.length
@@ -510,6 +633,7 @@ function settingsSheet() {
       <select id="p_level">${Object.keys(LEVELS).map(l => `<option value="${l}" ${l === p.level ? 'selected' : ''}>${LEVELS[l]}</option>`).join('')}</select></div>
     <div class="field"><label>البرنامج (للفرقة التالتة والرابعة)</label>
       <select id="p_program"><option value="">—</option>${progs.map(x => `<option ${x === p.program ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="field"><label>رقمك في كشف الكلية</label><input type="tel" id="p_no" inputmode="numeric" placeholder="مثال: 1250" value="${esc(p.studentNo || '')}"></div>
     <div class="grid2">
       <div class="field"><label>بداية الترم</label><input type="date" id="p_start" value="${esc(p.termStart)}"></div>
       <div class="field"><label>نهاية الترم</label><input type="date" id="p_end" value="${esc(p.termEnd)}"></div>
@@ -661,9 +785,11 @@ document.addEventListener('click', async (e) => {
     S.staff = S.staff.filter(x => x.id !== btn.dataset.id); save(); renderStaff(); toast('اتمسح');
   }
   if (act === 'open-settings') settingsSheet();
+  if (act === 'goto') { closeSheet(); go(btn.dataset.view); }
   if (act === 'save-settings') {
     S.profile.level = $('#p_level').value;
     S.profile.program = $('#p_program').value || null;
+    S.profile.studentNo = ($('#p_no').value || '').replace(/[^0-9]/g, '');
     S.profile.termStart = $('#p_start').value;
     S.profile.termEnd = $('#p_end').value;
     S.settings.reminderMin = Number($('#p_rem').value);
@@ -703,7 +829,7 @@ $('#btnSettings').addEventListener('click', settingsSheet);
 
 /* ---------------- boot ---------------- */
 async function boot() {
-  await loadCurriculum();
+  await Promise.all([loadCurriculum(), loadExams()]);
   ui.level = S.profile.level;
   ui.program = S.profile.program;
   render();
