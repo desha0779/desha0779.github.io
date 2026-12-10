@@ -1,0 +1,715 @@
+/* زراعة دمنهور — تطبيق الطالب
+   بيانات المنهج من اللائحة الداخلية الرسمية (كلية الزراعة – جامعة دمنهور، 2025). */
+
+const DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const LEVELS = { '1': 'الفرقة الأولى', '2': 'الفرقة الثانية', '3': 'الفرقة الثالثة', '4': 'الفرقة الرابعة' };
+const DEPTS = [
+  { code: '01', name: 'الموارد الطبيعية والهندسة الزراعية' },
+  { code: '02', name: 'الاقتصاد والإرشاد الزراعي والتنمية الريفية' },
+  { code: '03', name: 'علوم وتكنولوجيا الأغذية والألبان' },
+  { code: '04', name: 'أمراض النبات' },
+  { code: '05', name: 'الإنتاج الحيواني والداجني' },
+  { code: '06', name: 'وقاية النبات' },
+  { code: '07', name: 'البساتين' },
+  { code: '08', name: 'المحاصيل' }
+];
+const ROLES = ['أستاذ', 'أستاذ مساعد', 'مدرس', 'مدرس مساعد', 'معيد', 'فني/إداري'];
+
+const KEY = 'zra3a.state.v1';
+const DEFAULTS = {
+  profile: { level: '1', program: null, termStart: '', termEnd: '' },
+  sessions: [],
+  attendance: {},
+  staff: [],
+  books: {},
+  settings: { reminderMin: 15, notify: false, lastNotified: '' }
+};
+
+let S = load();
+let CUR = null;
+let CUR_INDEX = new Map();
+let ui = { view: 'today', day: todayIdx(), level: '1', sem: '1', program: null, search: '', dept: '' };
+
+/* ---------------- storage ---------------- */
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return structuredClone(DEFAULTS);
+    const parsed = JSON.parse(raw);
+    return Object.assign(structuredClone(DEFAULTS), parsed, {
+      profile: Object.assign({}, DEFAULTS.profile, parsed.profile || {}),
+      settings: Object.assign({}, DEFAULTS.settings, parsed.settings || {})
+    });
+  } catch (e) { return structuredClone(DEFAULTS); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('مش قادر أحفظ على الموبايل'); }
+}
+function uid() { return Math.random().toString(36).slice(2, 9); }
+
+/* ---------------- helpers ---------------- */
+function todayIdx() { return (new Date().getDay() + 1) % 7; }
+function iso(d) { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
+function parseISO(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function fmtDate(d) { return `${d.getDate()} ${MONTHS[d.getMonth()]}`; }
+function fmtTime(t) {
+  const [h, m] = t.split(':').map(Number);
+  const ap = h < 12 ? 'ص' : 'م';
+  const hh = h % 12 === 0 ? 12 : h % 12;
+  return `${hh}:${String(m).padStart(2, '0')} ${ap}`;
+}
+function toMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function $(sel, root = document) { return root.querySelector(sel); }
+function $$(sel, root = document) { return [...root.querySelectorAll(sel)]; }
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.hidden = true; }, 2400);
+}
+
+/* ---------------- curriculum ---------------- */
+async function loadCurriculum() {
+  let data = null;
+  try {
+    const res = await fetch('curriculum.json', { cache: 'no-cache' });
+    data = await res.json();
+    localStorage.setItem('zra3a.curriculum', JSON.stringify(data));
+  } catch (e) {
+    const cached = localStorage.getItem('zra3a.curriculum');
+    if (cached) data = JSON.parse(cached);
+  }
+  CUR = data;
+  CUR_INDEX = new Map();
+  if (!CUR) return;
+  const all = [];
+  ['1', '2'].forEach(lv => ['1', '2', 'elective'].forEach(k => (CUR.shared[lv][k] || []).forEach(c => all.push(Object.assign({ level: lv, sem: k, program: null }, c)))));
+  Object.values(CUR.programs).forEach(p => ['3', '4'].forEach(lv => ['1', '2', 'elective'].forEach(k =>
+    (p.levels[lv][k] || []).forEach(c => all.push(Object.assign({ level: lv, sem: k, program: p.name }, c))))));
+  all.forEach(c => { if (!CUR_INDEX.has(c.code)) CUR_INDEX.set(c.code, c); });
+}
+function courseTitle(code) {
+  const c = CUR_INDEX.get(code);
+  return c ? c.title : (S.sessions.find(s => s.code === code) || {}).title || 'مادة';
+}
+
+/* ---------------- navigation ---------------- */
+function go(view) {
+  ui.view = view;
+  $$('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.goto === view)));
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$$('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.goto)));
+
+function render() {
+  const line = LEVELS[S.profile.level] + (S.profile.program ? ' — ' + S.profile.program : '');
+  $('#profileLine').textContent = line;
+  if (ui.view === 'today') renderToday();
+  if (ui.view === 'schedule') renderSchedule();
+  if (ui.view === 'attendance') renderAttendance();
+  if (ui.view === 'curriculum') renderCurriculum();
+  if (ui.view === 'staff') renderStaff();
+}
+
+/* ---------------- sessions ---------------- */
+function sessionsOfDay(day) {
+  return S.sessions.filter(s => Number(s.day) === Number(day)).sort((a, b) => toMin(a.start) - toMin(b.start));
+}
+function attKey(dateISO, sid) { return dateISO + '|' + sid; }
+function attOf(dateISO, sid) { return S.attendance[attKey(dateISO, sid)] || ''; }
+function setAtt(dateISO, sid, val) {
+  const k = attKey(dateISO, sid);
+  if (S.attendance[k] === val) delete S.attendance[k]; else S.attendance[k] = val;
+  save();
+}
+function nextSession() {
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; i < 8; i++) {
+    const d = addDays(now, i);
+    const di = (d.getDay() + 1) % 7;
+    const list = sessionsOfDay(di);
+    for (const s of list) {
+      if (i === 0 && toMin(s.start) <= nowMin) continue;
+      return { session: s, date: d };
+    }
+  }
+  return null;
+}
+
+/* ---------------- view: today ---------------- */
+function renderToday() {
+  const now = new Date();
+  const di = todayIdx();
+  const list = sessionsOfDay(di);
+  const dateLine = `${DAYS[di]} ${fmtDate(now)}`;
+
+  let hero = '';
+  const nx = nextSession();
+  if (!S.sessions.length) {
+    hero = `<div class="card hero">
+      <p class="sub">${esc(dateLine)}</p>
+      <h2 style="margin-top:6px">أهلاً 👋</h2>
+      <p class="sub" style="margin-top:6px">لسه مفيش جدول محاضرات. ضيف محاضراتك مرة واحدة، وبعدها التطبيق يفضّل يذكّرك ويحسب غيابك لوحده.</p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" data-act="add-session">ضيف محاضرة</button>
+        <button class="btn ghost" data-act="open-settings">إعدادات الفرقة</button>
+      </div>
+    </div>`;
+  } else if (nx) {
+    const mins = Math.max(0, Math.round((new Date(nx.date.getFullYear(), nx.date.getMonth(), nx.date.getDate(), ...nx.session.start.split(':').map(Number)) - now) / 60000));
+    const cd = mins >= 60 ? `${Math.floor(mins / 60)} ساعة${mins % 60 ? ' و' + (mins % 60) + ' دقيقة' : ''}` : `${mins} دقيقة`;
+    hero = `<div class="card hero">
+      <p class="sub">${esc(dateLine)}</p>
+      <h2 style="margin-top:4px">${esc(nx.session.title)}</h2>
+      <p class="sub" style="margin-top:2px">${esc(fmtTime(nx.session.start))} — ${esc(nx.session.end ? fmtTime(nx.session.end) : '')}${nx.session.place ? ' · ' + esc(nx.session.place) : ''}</p>
+      <div class="big" style="margin-top:10px">بعد ${esc(cd)}</div>
+      <p class="sub" style="margin-top:2px">${DAYS[(nx.date.getDay() + 1) % 7]} ${fmtDate(nx.date)} · ${nx.session.kind === 'practical' ? 'سكشن/عملي' : 'محاضرة'}</p>
+    </div>`;
+  } else {
+    hero = `<div class="card hero"><p class="sub">${esc(dateLine)}</p><h2 style="margin-top:6px">مفيش محاضرات مسجّلة الأسبوع ده</h2><p class="sub" style="margin-top:4px">راجع الجدول أو ضيف محاضرة.</p></div>`;
+  }
+
+  $('#todayTop').innerHTML = hero;
+
+  if (!list.length) {
+    $('#todayList').innerHTML = S.sessions.length
+      ? `<div class="empty">مفيش محاضرات النهاردة.<br>استمتع باليوم 🌿</div>`
+      : '';
+    return;
+  }
+  const d = iso(now);
+  const rows = list.map(s => sessionRow(s, d, true)).join('');
+  const marked = list.filter(s => attOf(d, s.id)).length;
+  $('#todayList').innerHTML = `<p class="section-title">محاضرات النهاردة (${marked}/${list.length} متسجّل)</p><div class="stack">${rows}</div>`;
+}
+
+function sessionRow(s, dateISO, withMark) {
+  const st = attOf(dateISO, s.id);
+  const kindPill = s.kind === 'practical' ? '<span class="pill prac">عملي</span>' : '<span class="pill lect">نظري</span>';
+  const marks = withMark ? `<div class="att-actions">
+      <button class="mark ${st === 'present' ? 'on present' : ''}" data-act="mark" data-date="${dateISO}" data-sid="${s.id}" data-val="present" aria-label="حضرت">حضرت</button>
+      <button class="mark ${st === 'absent' ? 'on absent' : ''}" data-act="mark" data-date="${dateISO}" data-sid="${s.id}" data-val="absent" aria-label="غبت">غبت</button>
+      <button class="mark ${st === 'excused' ? 'on excused' : ''}" data-act="mark" data-date="${dateISO}" data-sid="${s.id}" data-val="excused" aria-label="بعذر">عذر</button>
+    </div>` : '';
+  return `<div class="sess ${st ? 'done' : ''}">
+    <div class="time-col"><b>${esc(fmtTime(s.start))}</b><span>${esc(s.end ? fmtTime(s.end) : '')}</span></div>
+    <div class="sess-body">
+      <h4>${esc(s.title)}</h4>
+      <div class="meta">${kindPill}${s.place ? `<span>${esc(s.place)}</span>` : ''}${s.group ? `<span>· ${esc(s.group)}</span>` : ''}</div>
+    </div>
+    ${marks}
+  </div>`;
+}
+
+/* ---------------- view: schedule ---------------- */
+function renderSchedule() {
+  $('#dayChips').innerHTML = DAYS.map((d, i) =>
+    `<button class="chip" data-act="day" data-day="${i}" aria-pressed="${i === ui.day}">${d}</button>`).join('');
+  const list = sessionsOfDay(ui.day);
+  const head = `<div class="row" style="margin:6px 0 10px">
+      <button class="btn" data-act="add-session">+ ضيف محاضرة</button>
+      <button class="btn ghost" data-act="export-ics">تنزيل كالندر</button>
+    </div>`;
+  if (!list.length) {
+    $('#scheduleList').innerHTML = head + `<div class="empty">
+      مفيش محاضرات في ${DAYS[ui.day]}.<br>
+      <b>ضيف محاضراتك</b> أو ابعتلي صورة الجدول وأنا أحوّله لك.</div>`;
+    return;
+  }
+  const today = iso(new Date());
+  $('#scheduleList').innerHTML = head + `<div class="stack">` +
+    list.map(s => `<div class="sess">
+      <div class="time-col"><b>${esc(fmtTime(s.start))}</b><span>${esc(s.end ? fmtTime(s.end) : '')}</span></div>
+      <div class="sess-body"><h4>${esc(s.title)}</h4>
+        <div class="meta">${s.kind === 'practical' ? '<span class="pill prac">عملي</span>' : '<span class="pill lect">نظري</span>'}${s.place ? `<span>${esc(s.place)}</span>` : ''}</div>
+      </div>
+      <button class="icon-btn" style="background:#f2f5f3;color:#5b655f" data-act="del-session" data-sid="${s.id}" aria-label="حذف">✕</button>
+    </div>`).join('') + `</div>
+    <p class="small" style="margin-top:12px">كل المحاضرات بتتكرر أسبوعياً. لو الجدول اتغيّر، عدّل المحاضرة أو امسحها.</p>`;
+}
+
+/* ---------------- attendance ---------------- */
+function courseStats() {
+  const byCode = new Map();
+  S.sessions.forEach(s => {
+    if (!byCode.has(s.code)) byCode.set(s.code, { code: s.code, title: s.title, sessions: [] });
+    byCode.get(s.code).sessions.push(s);
+  });
+  const out = [];
+  byCode.forEach(c => {
+    let present = 0, absent = 0, excused = 0;
+    const days = new Set();
+    Object.keys(S.attendance).forEach(k => {
+      const [d, sid] = k.split('|');
+      if (!c.sessions.some(s => s.id === sid)) return;
+      const v = S.attendance[k];
+      if (v === 'present') present++;
+      else if (v === 'absent') { absent++; days.add(d); }
+      else if (v === 'excused') excused++;
+    });
+    const marked = present + absent + excused;
+    out.push({ code: c.code, title: c.title, present, absent, excused, marked, days: days.size, rate: marked ? absent / marked : 0 });
+  });
+  return out.sort((a, b) => b.rate - a.rate);
+}
+
+function renderAttendance() {
+  const stats = courseStats();
+  const totalAbsentDays = new Set(Object.keys(S.attendance).filter(k => S.attendance[k] === 'absent').map(k => k.split('|')[0])).size;
+  const risk = stats.filter(s => s.rate >= 0.25).length;
+  const warn = stats.filter(s => s.rate >= 0.10 && s.rate < 0.25).length;
+
+  $('#attendanceTop').innerHTML = `<div class="card">
+    <div class="card-head"><div><h3>غيابك</h3><p class="sub">أيام غيبت فيها: ${totalAbsentDays}</p></div>
+      <div style="text-align:left">
+        ${risk ? `<span class="pill bad">${risk} مادة في خطر</span>` : warn ? `<span class="pill warn">${warn} إنذار</span>` : `<span class="pill ok">تمام</span>`}
+      </div></div>
+    <p class="sub" style="margin-top:10px">القاعدة من لائحة الكلية: الحد المسموح ${'٢٥٪'} غياب من ساعات المقرر بدون عذر. أول إنذار بعد ${'١٠٪'}، والتاني بعد ${'٢٥٪'}، وبعدها الحالة تروح لجنة شئون التعليم والطلاب.</p>
+  </div>`;
+
+  if (!stats.length) {
+    $('#attendanceList').innerHTML = `<div class="empty" style="margin-top:12px">
+      لسه مسجلتش حضور. ضيف محاضراتك في الجدول، وبعدها سجّل حاضر/غايب من صفحة <b>النهاردة</b>.
+    </div>`;
+    return;
+  }
+  $('#attendanceList').innerHTML = `<p class="section-title">لكل مادة</p><div class="stack">` + stats.map(s => {
+    const pct = Math.round((1 - s.rate) * 100);
+    const cls = s.rate >= 0.25 ? 'bad' : s.rate >= 0.10 ? 'warn' : '';
+    const pill = s.rate >= 0.25 ? `<span class="pill bad">تجاوزت ٢٥٪</span>` : s.rate >= 0.10 ? `<span class="pill warn">إنذار أول</span>` : `<span class="pill ok">تمام</span>`;
+    return `<div class="card" data-act="course-att" data-code="${s.code}" style="cursor:pointer">
+      <div class="card-head"><div><h3 style="font-size:16px">${esc(s.title)}</h3>
+        <p class="sub">حضرت ${s.present}${s.excused ? ` · بعذر ${s.excused}` : ''} · غبت ${s.absent} · إجمالي ${s.marked}</p></div>
+        ${pill}</div>
+      <div class="bar"><i class="${cls}" style="width:${pct}%"></i></div>
+      <div class="kv"><span>نسبة الحضور ${pct}%</span><span>${s.days} يوم غياب</span></div>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function openCourseAttendance(code) {
+  const sess = S.sessions.filter(s => s.code === code);
+  const dates = [];
+  Object.keys(S.attendance).forEach(k => {
+    const [d, sid] = k.split('|');
+    if (sess.some(s => s.id === sid)) dates.push({ d, sid, v: S.attendance[k] });
+  });
+  dates.sort((a, b) => b.d.localeCompare(a.d));
+  const title = sess[0] ? sess[0].title : courseTitle(code);
+  const body = dates.length ? `<div class="stack">${dates.map(x => {
+    const s = sess.find(y => y.id === x.sid) || {};
+    const label = x.v === 'present' ? 'حاضر' : x.v === 'absent' ? 'غايب' : 'بعذر';
+    const pill = x.v === 'present' ? 'ok' : x.v === 'absent' ? 'bad' : 'grey';
+    return `<div class="sess">
+      <div class="time-col"><b>${esc(x.d.slice(8))}/${esc(x.d.slice(5, 7))}</b><span>${esc(DAYS[(parseISO(x.d).getDay() + 1) % 7])}</span></div>
+      <div class="sess-body"><h4>${esc(s.kind === 'practical' ? 'عملي' : 'محاضرة')} ${esc(s.start ? fmtTime(s.start) : '')}</h4></div>
+      <span class="pill ${pill}">${label}</span>
+      <button class="mark" data-act="del-att" data-key="${x.d}|${x.sid}">مسح</button>
+    </div>`;
+  }).join('')}</div>` : `<div class="empty">مفيش تسجيل حضور للمادة دي لسه.</div>`;
+  openSheet(title, body);
+}
+
+/* ---------------- curriculum ---------------- */
+function renderCurriculum() {
+  if (!CUR) {
+    $('#curriculumTop').innerHTML = `<div class="empty">بجيب بيانات المنهج…</div>`;
+    $('#curriculumList').innerHTML = '';
+    return;
+  }
+  const lv = ui.level;
+  let top = `<div class="chips">${Object.keys(LEVELS).map(l =>
+    `<button class="chip" data-act="level" data-level="${l}" aria-pressed="${l === lv}">${LEVELS[l]}</button>`).join('')}</div>`;
+
+  if (lv === '3' || lv === '4') {
+    const progs = Object.keys(CUR.programs);
+    if (!ui.program || !progs.includes(ui.program)) ui.program = S.profile.program && progs.includes(S.profile.program) ? S.profile.program : null;
+    top += `<div class="chips" style="margin-top:8px">${progs.map(p =>
+      `<button class="chip" data-act="program" data-program="${esc(p)}" aria-pressed="${p === ui.program}">${esc(p)}</button>`).join('')}</div>`;
+  }
+  top += `<div style="margin-top:10px"><input type="text" id="courseSearch" placeholder="دوّر على مادة أو كود…" value="${esc(ui.search)}"></div>`;
+  $('#curriculumTop').innerHTML = top;
+  const searchEl = $('#courseSearch');
+  searchEl.addEventListener('input', e => { ui.search = e.target.value.trim(); renderCourses(); });
+
+  renderCourses();
+}
+
+function currentCourses() {
+  const lv = ui.level;
+  const sem = ui.sem;
+  if (lv === '1' || lv === '2') {
+    const base = (CUR.shared[lv][sem] || []);
+    const el = (CUR.shared[lv].elective || []);
+    return { base, elective: el };
+  }
+  if (!ui.program) return { base: [], elective: [] };
+  const p = CUR.programs[ui.program];
+  if (!p) return { base: [], elective: [] };
+  return { base: p.levels[lv][sem] || [], elective: p.levels[lv].elective || [] };
+}
+
+function renderCourses() {
+  const q = ui.search.toLowerCase();
+  const box = $('#curriculumList');
+  if (q) {
+    const hits = [...CUR_INDEX.values()].filter(c => (c.title || '').toLowerCase().includes(q) || (c.code || '').includes(q)).slice(0, 60);
+    box.innerHTML = hits.length ? `<p class="section-title">نتائج البحث (${hits.length})</p><div class="stack">${hits.map(courseRow).join('')}</div>`
+      : `<div class="empty">مفيش مادة بالاسم ده.</div>`;
+    return;
+  }
+  const { base, elective } = currentCourses();
+  if ((ui.level === '3' || ui.level === '4') && !ui.program) {
+    box.innerHTML = `<div class="empty">اختار البرنامج الأول عشان أشوف مقررات الفرقة ${ui.level === '3' ? 'التالتة' : 'الرابعة'}.</div>`;
+    return;
+  }
+  const semChips = `<div class="chips" style="margin:12px 0">
+    <button class="chip" data-act="sem" data-sem="1" aria-pressed="${ui.sem === '1'}">الفصل الأول</button>
+    <button class="chip" data-act="sem" data-sem="2" aria-pressed="${ui.sem === '2'}">الفصل الثاني</button>
+  </div>`;
+  const sum = base.reduce((a, c) => a + (c.credits || 0), 0);
+  let html = semChips + `<p class="section-title">مقررات ${ui.sem === '1' ? 'الفصل الأول' : 'الفصل الثاني'} — ${base.length} مادة · ${sum} ساعة معتمدة</p>`;
+  html += base.length ? `<div class="stack">${base.map(courseRow).join('')}</div>` : `<div class="empty">مفيش مقررات مسجلة للفصل ده في اللائحة.</div>`;
+  if (elective.length) {
+    html += `<p class="section-title">مقررات اختيارية (${elective.length})</p><div class="stack">${elective.map(courseRow).join('')}</div>`;
+  }
+  html += `<p class="small" style="margin-top:14px">المصدر: ${esc(CUR.meta.source)}. راجع الصفحة الرسمية قبل أي قرار.</p>`;
+  box.innerHTML = html;
+}
+
+function courseRow(c) {
+  const book = S.books[c.code];
+  return `<div class="course" data-act="course" data-code="${esc(c.code)}">
+    <span class="code">${esc(c.code)}</span>
+    <h4>${esc(c.title)}${book ? ' 📘' : ''}</h4>
+    <span class="small">${c.credits ? c.credits + ' س' : ''}</span>
+    <span class="chev">›</span>
+  </div>`;
+}
+
+function openCourse(code) {
+  const c = CUR_INDEX.get(code) || {};
+  const book = S.books[code] || { title: '', note: '' };
+  const body = `
+    <div class="card tight" style="margin-bottom:12px">
+      <div class="kv" style="margin-top:0"><span>الكود</span><b>${esc(c.code || code)}</b></div>
+      ${c.credits ? `<div class="kv"><span>الساعات المعتمدة</span><b>${c.credits}</b></div>` : ''}
+      ${c.lecture ? `<div class="kv"><span>محاضرة / تطبيقات</span><b>${c.lecture} / ${c.practical || 0}</b></div>` : ''}
+      ${c.prereq ? `<div class="kv"><span>المتطلب السابق</span><b>${esc(c.prereq)}</b></div>` : ''}
+      ${c.program ? `<div class="kv"><span>البرنامج</span><b>${esc(c.program)}</b></div>` : ''}
+      ${c.type ? `<div class="kv"><span>النوع</span><b>${esc(c.type)}</b></div>` : ''}
+    </div>
+    <div class="field"><label>الكتاب / المرجع</label>
+      <input type="text" id="bookTitle" placeholder="اسم الكتاب أو المذكرة" value="${esc(book.title)}"></div>
+    <div class="field"><label>ملاحظات</label>
+      <textarea id="bookNote" rows="3" placeholder="صفحات، ملاحظات، لينك…">${esc(book.note)}</textarea></div>
+    <div class="row">
+      <button class="btn" data-act="save-book" data-code="${esc(code)}">حفظ</button>
+      <button class="btn ghost" data-act="add-session-for" data-code="${esc(code)}">ضيف للجدول</button>
+    </div>
+    <p class="small" style="margin-top:12px">الكتب مش منشورة رسمياً على موقع الكلية، فالمكان ده ليك: اكتب المرجع اللي الدكتور قال عليه.</p>`;
+  openSheet(c.title || courseTitle(code), body);
+}
+
+/* ---------------- staff ---------------- */
+function renderStaff() {
+  const chips = `<div class="chips">
+    <button class="chip" data-act="dept" data-dept="" aria-pressed="${ui.dept === ''}">الكل</button>
+    ${DEPTS.map(d => `<button class="chip" data-act="dept" data-dept="${d.code}" aria-pressed="${ui.dept === d.code}">${esc(d.name)}</button>`).join('')}
+  </div>`;
+  const list = S.staff.filter(x => !ui.dept || x.dept === ui.dept);
+  const grouped = {};
+  list.forEach(x => { const k = x.dept || 'other'; (grouped[k] = grouped[k] || []).push(x); });
+
+  let html = chips + `<div class="row" style="margin:12px 0">
+    <button class="btn" data-act="add-staff">+ ضيف دكتور/معيد</button></div>`;
+
+  if (!list.length) {
+    html += `<div class="empty">
+      <b>لسه مفيش أسماء دكاترة في التطبيق.</b><br>
+      أسماء هيئة التدريس والمعيدين لكل مقرر مش منشورة على موقع الكلية بطريقة أقدر أتأكد منها.
+      ضيف اللي تعرفه (الاسم + المادة + رقم لو تحب)، أو ابعتلي صورة منشور الكلية وأنا أرتبهم.
+    </div>`;
+  } else {
+    Object.keys(grouped).forEach(k => {
+      const dept = DEPTS.find(d => d.code === k);
+      html += `<p class="section-title">${esc(dept ? dept.name : 'أقسام تانية')}</p><div class="stack">` +
+        grouped[k].map(x => `<div class="card tight">
+          <div class="card-head">
+            <div><h3 style="font-size:15.5px">${esc(x.name)}</h3>
+              <p class="sub">${esc(x.role)}${x.course ? ' · ' + esc(x.course) : ''}</p>
+              ${x.phone ? `<p class="small" dir="ltr" style="text-align:right">${esc(x.phone)}</p>` : ''}
+            </div>
+            <button class="mark" data-act="del-staff" data-id="${x.id}">مسح</button>
+          </div>
+          ${x.note ? `<p class="sub" style="margin-top:6px">${esc(x.note)}</p>` : ''}
+        </div>`).join('') + `</div>`;
+    });
+  }
+  html += `<p class="small" style="margin-top:14px">أقسام الكلية (٨) من اللائحة الرسمية ٢٠٢٥.</p>`;
+  $('#staffTop').innerHTML = html;
+  $('#staffList').innerHTML = '';
+}
+
+/* ---------------- sheets ---------------- */
+function openSheet(title, html) {
+  $('#sheetTitle').textContent = title;
+  $('#sheetBody').innerHTML = html;
+  $('#sheet').hidden = false;
+  $('#backdrop').hidden = false;
+}
+function closeSheet() { $('#sheet').hidden = true; $('#backdrop').hidden = true; }
+$('#sheetClose').addEventListener('click', closeSheet);
+$('#backdrop').addEventListener('click', closeSheet);
+
+function sessionForm(code) {
+  const courses = [...CUR_INDEX.values()];
+  const opts = courses.map(c => `<option value="${esc(c.code)}" ${c.code === code ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
+  const body = `
+    <div class="field"><label>المادة</label>
+      <select id="f_code">${code ? '' : '<option value="">— اختار المادة —</option>'}${opts}</select></div>
+    <div class="field"><label>النوع</label>
+      <select id="f_kind"><option value="lecture">محاضرة (نظري)</option><option value="practical">سكشن / عملي</option></select></div>
+    <div class="grid2">
+      <div class="field"><label>اليوم</label>
+        <select id="f_day">${DAYS.map((d, i) => `<option value="${i}" ${i === ui.day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+      <div class="field"><label>المكان</label><input type="text" id="f_place" placeholder="مدرج / معمل"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>من</label><input type="time" id="f_start" value="08:00"></div>
+      <div class="field"><label>لـ</label><input type="time" id="f_end" value="10:00"></div>
+    </div>
+    <div class="field"><label>المجموعة/الشعبة (اختياري)</label><input type="text" id="f_group" placeholder="مثال: مجموعة ٣"></div>
+    <button class="btn block" data-act="save-session">حفظ المحاضرة</button>`;
+  openSheet('محاضرة جديدة', body);
+}
+
+function staffForm() {
+  const body = `
+    <div class="field"><label>الاسم</label><input type="text" id="s_name" placeholder="د. …"></div>
+    <div class="grid2">
+      <div class="field"><label>الدور</label><select id="s_role">${ROLES.map(r => `<option>${r}</option>`).join('')}</select></div>
+      <div class="field"><label>القسم</label><select id="s_dept"><option value="">—</option>${DEPTS.map(d => `<option value="${d.code}">${esc(d.name)}</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><label>المادة</label><input type="text" id="s_course" placeholder="اسم المادة"></div>
+    <div class="field"><label>تليفون/إيميل (اختياري)</label><input type="tel" id="s_phone"></div>
+    <div class="field"><label>ملاحظات</label><textarea id="s_note" rows="2"></textarea></div>
+    <button class="btn block" data-act="save-staff">حفظ</button>`;
+  openSheet('ضيف دكتور/معيد', body);
+}
+
+function settingsSheet() {
+  const p = S.profile;
+  const progs = CUR ? Object.keys(CUR.programs) : [];
+  const body = `
+    <div class="field"><label>الفرقة</label>
+      <select id="p_level">${Object.keys(LEVELS).map(l => `<option value="${l}" ${l === p.level ? 'selected' : ''}>${LEVELS[l]}</option>`).join('')}</select></div>
+    <div class="field"><label>البرنامج (للفرقة التالتة والرابعة)</label>
+      <select id="p_program"><option value="">—</option>${progs.map(x => `<option ${x === p.program ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="grid2">
+      <div class="field"><label>بداية الترم</label><input type="date" id="p_start" value="${esc(p.termStart)}"></div>
+      <div class="field"><label>نهاية الترم</label><input type="date" id="p_end" value="${esc(p.termEnd)}"></div>
+    </div>
+    <div class="field"><label>التنبيه قبل المحاضرة</label>
+      <select id="p_rem">${[5, 10, 15, 30, 60].map(m => `<option value="${m}" ${m === S.settings.reminderMin ? 'selected' : ''}>${m} دقيقة</option>`).join('')}</select></div>
+    <div class="switch"><span>تنبيهات المتصفح</span><input type="checkbox" id="p_notify" ${S.settings.notify ? 'checked' : ''}></div>
+    <p class="small" style="margin:8px 0 14px">تنبيهات المتصفح بتشتغل والتطبيق مفتوح. عشان تتنبه والموبايل مقفول، نزّل المواعيد لكالندر الآيفون (زرار تحت) — الكالندر هو اللي بيرن.</p>
+    <button class="btn block" data-act="save-settings">حفظ الإعدادات</button>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" data-act="export-ics">تنزيل المواعيد لكالندر</button>
+      <button class="btn ghost" data-act="backup">نسخة احتياطية</button>
+      <button class="btn ghost" data-act="restore">استرجاع</button>
+    </div>
+    <input type="file" id="restoreFile" accept="application/json" hidden>
+    <p class="section-title">المصادر</p>
+    <div class="card tight">
+      <p class="small">المنهج وأكواد المقررات والأقسام: ${esc(CUR ? CUR.meta.source : 'اللائحة الرسمية')} — <a href="${esc(CUR ? CUR.meta.sourceUrl : '#')}" target="_blank" rel="noopener">الملف الرسمي</a>.</p>
+      <p class="small" style="margin-top:6px">قاعدة الغياب (١٠٪ إنذار أول، ٢٥٪ إنذار تاني) من المادة ١٣ في نفس اللائحة.</p>
+      <p class="small" style="margin-top:6px">الجداول والأسماء: مش منشورة رسمياً بشكل أقدر أتأكد منه، فمفيش بيانات مخترعة جوه التطبيق.</p>
+    </div>
+    <p class="section-title">إضافة للتطبيق على الآيفون</p>
+    <p class="small">Safari → زرار المشاركة → «إضافة إلى الشاشة الرئيسية».</p>
+    <p class="section-title">إعادة ضبط</p>
+    <button class="btn danger block" data-act="reset">مسح كل البيانات من الموبايل</button>`;
+  openSheet('الإعدادات', body);
+}
+
+/* ---------------- calendar export ---------------- */
+function pad(n) { return String(n).padStart(2, '0'); }
+function icsDate(d) { return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T`; }
+function exportICS() {
+  if (!S.sessions.length) { toast('ضيف محاضرات في الجدول الأول'); return; }
+  const now = new Date();
+  const start = S.profile.termStart ? parseISO(S.profile.termStart) : now;
+  const end = S.profile.termEnd ? parseISO(S.profile.termEnd) : addDays(now, 112);
+  const until = icsDate(end) + '235959';
+  let out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//zra3a dمنهور//AR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:جدول زراعة دمنهور'];
+  S.sessions.forEach(s => {
+    let d = new Date(start);
+    while (((d.getDay() + 1) % 7) !== Number(s.day)) d = addDays(d, 1);
+    const dt = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${s.start.replace(':', '')}00`;
+    const dtEnd = s.end ? `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${s.end.replace(':', '')}00` : dt;
+    out.push('BEGIN:VEVENT');
+    out.push(`UID:${s.id}@zra3a`);
+    out.push(`DTSTAMP:${icsDate(now)}${pad(now.getHours())}${pad(now.getMinutes())}00Z`);
+    out.push(`DTSTART:${dt}`);
+    out.push(`DTEND:${dtEnd}`);
+    out.push(`RRULE:FREQ=WEEKLY;UNTIL=${until}`);
+    out.push(`SUMMARY:${(s.title || '')} (${s.kind === 'practical' ? 'عملي' : 'محاضرة'})`);
+    if (s.place) out.push(`LOCATION:${s.place}`);
+    out.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${s.title || ''}`, `TRIGGER:-PT${S.settings.reminderMin}M`, 'END:VALARM');
+    out.push('END:VEVENT');
+  });
+  out.push('END:VCALENDAR');
+  const blob = new Blob([out.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'zra3a-schedule.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('نزّل الملف وافتحه عشان يضيف المواعيد للكالندر');
+}
+
+/* ---------------- notifications ---------------- */
+async function askNotify() {
+  if (!('Notification' in window)) { toast('المتصفح مش بيدعم التنبيهات'); return false; }
+  const perm = await Notification.requestPermission();
+  S.settings.notify = perm === 'granted';
+  save();
+  if (!S.settings.notify) toast('التنبيهات مرفوضة من إعدادات الموبايل');
+  return S.settings.notify;
+}
+async function notifyNow(title, body) {
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+      const reg = await navigator.serviceWorker.ready;
+      reg.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png', dir: 'rtl', lang: 'ar' });
+      return;
+    }
+  } catch (e) { }
+  try { new Notification(title, { body, dir: 'rtl', lang: 'ar' }); } catch (e) { }
+}
+function checkReminders() {
+  if (!S.settings.notify || !S.sessions.length) return;
+  const now = new Date();
+  const di = todayIdx();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  sessionsOfDay(di).forEach(s => {
+    const lead = toMin(s.start) - S.settings.reminderMin;
+    const k = iso(now) + '|' + s.id;
+    if (nowMin >= lead && nowMin < lead + 2 && S.settings.lastNotified !== k) {
+      S.settings.lastNotified = k; save();
+      notifyNow('بعد ' + S.settings.reminderMin + ' دقيقة', `${s.title} — ${fmtTime(s.start)}${s.place ? ' · ' + s.place : ''}`);
+    }
+  });
+}
+
+/* ---------------- actions ---------------- */
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act;
+
+  if (act === 'day') { ui.day = Number(btn.dataset.day); renderSchedule(); }
+  if (act === 'level') { ui.level = btn.dataset.level; ui.search = ''; renderCurriculum(); }
+  if (act === 'sem') { ui.sem = btn.dataset.sem; renderCurriculum(); }
+  if (act === 'program') { ui.program = btn.dataset.program; renderCurriculum(); }
+  if (act === 'dept') { ui.dept = btn.dataset.dept; renderStaff(); }
+
+  if (act === 'mark') {
+    setAtt(btn.dataset.date, btn.dataset.sid, btn.dataset.val);
+    render();
+  }
+  if (act === 'add-session') sessionForm('');
+  if (act === 'add-session-for') { closeSheet(); sessionForm(btn.dataset.code); }
+  if (act === 'del-session') {
+    S.sessions = S.sessions.filter(s => s.id !== btn.dataset.sid); save(); renderSchedule(); toast('اتمسحت');
+  }
+  if (act === 'save-session') {
+    const code = $('#f_code').value;
+    if (!code) { toast('اختار المادة'); return; }
+    const c = CUR_INDEX.get(code);
+    const s = {
+      id: uid(), code, title: c ? c.title : code,
+      kind: $('#f_kind').value, day: $('#f_day').value,
+      start: $('#f_start').value || '08:00', end: $('#f_end').value || '',
+      place: $('#f_place').value.trim(), group: $('#f_group').value.trim()
+    };
+    S.sessions.push(s); save(); closeSheet(); render(); toast('اتضافت للجدول');
+  }
+  if (act === 'course') openCourse(btn.dataset.code);
+  if (act === 'course-att') openCourseAttendance(btn.dataset.code);
+  if (act === 'del-att') {
+    delete S.attendance[btn.dataset.key]; save(); closeSheet(); renderAttendance(); toast('اتمسح');
+  }
+  if (act === 'save-book') {
+    const code = btn.dataset.code;
+    S.books[code] = { title: $('#bookTitle').value.trim(), note: $('#bookNote').value.trim() };
+    save(); closeSheet(); render(); toast('اتحفظ');
+  }
+  if (act === 'add-staff') staffForm();
+  if (act === 'save-staff') {
+    const name = $('#s_name').value.trim();
+    if (!name) { toast('اكتب الاسم'); return; }
+    S.staff.push({ id: uid(), name, role: $('#s_role').value, dept: $('#s_dept').value, course: $('#s_course').value.trim(), phone: $('#s_phone').value.trim(), note: $('#s_note').value.trim() });
+    save(); closeSheet(); renderStaff(); toast('اتضاف');
+  }
+  if (act === 'del-staff') {
+    S.staff = S.staff.filter(x => x.id !== btn.dataset.id); save(); renderStaff(); toast('اتمسح');
+  }
+  if (act === 'open-settings') settingsSheet();
+  if (act === 'save-settings') {
+    S.profile.level = $('#p_level').value;
+    S.profile.program = $('#p_program').value || null;
+    S.profile.termStart = $('#p_start').value;
+    S.profile.termEnd = $('#p_end').value;
+    S.settings.reminderMin = Number($('#p_rem').value);
+    const want = $('#p_notify').checked;
+    if (want && !S.settings.notify) await askNotify(); else S.settings.notify = want;
+    save(); ui.level = S.profile.level; closeSheet(); render(); toast('اتحفظت الإعدادات');
+  }
+  if (act === 'export-ics') exportICS();
+  if (act === 'backup') {
+    const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'zra3a-backup.json'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  if (act === 'restore') {
+    const f = $('#restoreFile'); if (f) { f.value = ''; f.click(); }
+  }
+  if (act === 'reset') {
+    if (confirm('هتمسح كل بياناتك من الموبايل (الجدول والغياب). متأكد؟')) {
+      localStorage.removeItem(KEY); S = structuredClone(DEFAULTS); closeSheet(); render(); toast('اتمسح كله');
+    }
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'restoreFile' && e.target.files && e.target.files[0]) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const parsed = JSON.parse(fr.result);
+        S = Object.assign(structuredClone(DEFAULTS), parsed);
+        save(); closeSheet(); render(); toast('اتسترجع');
+      } catch (err) { toast('الملف مش سليم'); }
+    };
+    fr.readAsText(e.target.files[0]);
+  }
+});
+$('#btnSettings').addEventListener('click', settingsSheet);
+
+/* ---------------- boot ---------------- */
+async function boot() {
+  await loadCurriculum();
+  ui.level = S.profile.level;
+  ui.program = S.profile.program;
+  render();
+  setInterval(() => { if (ui.view === 'today') renderToday(); }, 30000);
+  setInterval(checkReminders, 30000);
+  checkReminders();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+}
+boot();

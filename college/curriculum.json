@@ -1,0 +1,5383 @@
+{
+ "meta": {
+  "source": "اللائحة الداخلية لمرحلة البكالوريوس بنظام الساعات المعتمدة – كلية الزراعة جامعة دمنهور (نسخة 2025)",
+  "sourceUrl": "https://ag.dmu.edu.eg/media/engaz/pdfs/اللائحة_العامة_نهائي_2025_نسخة_التجليد.pdf",
+  "verifiedOn": "2026-12-11",
+  "note": "المقررات وأكوادها من جداول اللائحة الرسمية. المستويان 1 و2 مشتركان لكل الطلاب، والمستويان 3 و4 حسب البرنامج."
+ },
+ "shared": {
+  "1": {
+   "1": [
+    {
+     "code": "02101",
+     "title": "مبادئ الاقتصاد العام",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "06101",
+     "title": "الكيمياء الفيزيائية وغير العضوية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "04101",
+     "title": "مورفولوجي وتشريح نبات",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "01101",
+     "title": "فيزياء عامة وأرصاد جوية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "01103",
+     "title": "رياضيات عامة جبر وتفاضل وتكامل",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "03101",
+     "title": "مبادئ الكيمياء الحيوية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "02123",
+     "title": "مبادئ علم الاجتماع والاجتماع الريفي",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "00101",
+     "title": "لغة انجليزية عام",
+     "credits": null,
+     "lecture": null,
+     "practical": null,
+     "prereq": null,
+     "type": "أساسية"
+    }
+   ],
+   "2": [
+    {
+     "code": "06102",
+     "title": "أساسيات الكيمياء العضوية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "01104",
+     "title": "المساحة المستوية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "02102",
+     "title": "مبادئ الاقتصاد الزراعي",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "04102",
+     "title": "تقسيم المملكة النباتية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "06122",
+     "title": "أساسيات علم الحيوان",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "02124",
+     "title": "أساسيات الاتصال الإرشادى الزراعي",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "05102",
+     "title": "أساسيات إلانتاج الحيواني",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "00102",
+     "title": "قضايا مجتمعية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    }
+   ],
+   "elective": []
+  },
+  "2": {
+   "1": [
+    {
+     "code": "05201",
+     "title": "أساسيات الإنتاج السمكي",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "04205",
+     "title": "أساسيات علم الوراثة",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "08201",
+     "title": "أساسيات إنتاج المحاصيل",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "06227",
+     "title": "أساسيات علم الحشرات",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "01205",
+     "title": "أساسيات علم الأراضى",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "07201",
+     "title": "أساسيات البساتين",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    }
+   ],
+   "2": [
+    {
+     "code": "04204",
+     "title": "الميكروبيولوجيا الزراعية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": "04101",
+     "type": "أساسية"
+    },
+    {
+     "code": "03202",
+     "title": "أساسيات الصناعات الغذائية والألبان",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "05202",
+     "title": "أساسيات إنتاج الدواجن",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "08202",
+     "title": "مبادئ الإحصاء وتصميم التجارب",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "07202",
+     "title": "إنتاج البساتين",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    },
+    {
+     "code": "06202",
+     "title": "أساسيات الكيمياء التحليلية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "أساسية"
+    }
+   ],
+   "elective": [
+    {
+     "code": "04203",
+     "title": "فسيولوجيا النبات العام",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": "04101",
+     "type": "اختيارية"
+    },
+    {
+     "code": "02223",
+     "title": "المشروعات الريفية الصغيرة",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "اختيارية"
+    },
+    {
+     "code": "01202",
+     "title": "أساسيات البيئة الزراعية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "اختيارية"
+    },
+    {
+     "code": "07203",
+     "title": "أساسيات زراعة الأسطح بالنباتات البستانية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "اختيارية"
+    },
+    {
+     "code": "07204",
+     "title": "تغير المناخ وإنتاج المحاصيل البستانية",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "اختيارية"
+    },
+    {
+     "code": "01206",
+     "title": "أساسيات استصلاح الأراضي وتغذية النبات",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "اختيارية"
+    },
+    {
+     "code": "02224",
+     "title": "التنمية الزراعية والريفية المستدامة",
+     "credits": 2,
+     "lecture": 2,
+     "practical": 1,
+     "prereq": null,
+     "type": "اختيارية"
+    }
+   ]
+  }
+ },
+ "programs": {
+  "الأراضي والمياه": {
+   "id": "الأراضي والمياه",
+   "name": "الأراضي والمياه",
+   "levels": {
+    "3": {
+     "1": [
+      {
+       "code": "01307",
+       "title": "كيمياء الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01309",
+       "title": "حصر وتقسيم الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01311",
+       "title": "خصوبة وتسميد الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01313",
+       "title": "طبيعة الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "01308",
+       "title": "تغذية نبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01310",
+       "title": "علاقات مائية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01312",
+       "title": "ميكروبيولوجيا الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01314",
+       "title": "الري والصرف الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "01315",
+       "title": "صخور ومعادن القشرة الأرضية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01317",
+       "title": "تدهور الموارد الأرضية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01319",
+       "title": "الحصر الجوي للأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01321",
+       "title": "الدراسات الميكروسكوبية للأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01323",
+       "title": "أراضي المناطق غير الجافة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01325",
+       "title": "أجهزة تحليل الأراضي والمياه والنبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01327",
+       "title": "التغيرات المناخية وتأثيراتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01329",
+       "title": "الأسمدة العضوية والحيوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01331",
+       "title": "كيمياء المادة العضوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01316",
+       "title": "تدهور وتنمية الموارد المائية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01318",
+       "title": "مينرالوجيا الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01320",
+       "title": "جودة الأراضي والمياه",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01322",
+       "title": "مواضيع خاصة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01324",
+       "title": "الصرف الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01326",
+       "title": "نظم الري الحديث",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01328",
+       "title": "جرارات وقوي زراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "01103",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01330",
+       "title": "الطاقة الجديدة والمتجددة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "01103",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01332",
+       "title": "آلات زراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01334",
+       "title": "أجهزة القياس والتحكم",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "01425",
+       "title": "استصلاح وإدارة الموارد الأرضية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01427",
+       "title": "كيمياء الاسمدة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01429",
+       "title": "تحاليل الأراضي والمياه والنبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "01307",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01431",
+       "title": "الزراعة العضوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "01428",
+       "title": "تطبيقات الجيوماتكس في الأراضي والمياه",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01430",
+       "title": "الكيمياء الحيوية للأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "01432",
+       "title": "تطبيقات الحاسب الألى فى الاراضى والمياه",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00404",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "01433",
+       "title": "أراضى المناطق الجافة وشبه الجافة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "01309",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01435",
+       "title": "جيومورفولوجيا الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01437",
+       "title": "النمذجة فى الأراضى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01439",
+       "title": "الإدارة المتكاملة للمخلفات النباتية والحيوانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01441",
+       "title": "تلوث الأراضي والمياه ومعالجتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01443",
+       "title": "التحكم البيئي في المنشآت الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04309",
+       "title": "أمراض محاصيل الخضر",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07315",
+       "title": "انتاج المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01436",
+       "title": "الزراعة بدون تربة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01438",
+       "title": "هيدرولوجيا المياه الجوفية وهندسة الآبار",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01440",
+       "title": "تخطيط وتصميم المنشأت الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01442",
+       "title": "هندسة آلات استصلاح الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01444",
+       "title": "هندسة تصنيع الأغذية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01446",
+       "title": "ميكنة مزارع الانتاج الحيواني",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01148",
+       "title": "تصميم شبكات الري الحديثة والتسميد",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04308",
+       "title": "أمراض أشجار الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01306",
+       "title": "اقتصاديات البيئة والموارد الزراعية التقنية الحيوية وحماية البيئة من الملوثات الكيماوية الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    }
+   }
+  },
+  "العلوم الاقتصادية والاجتماعية الزراعية": {
+   "id": "العلوم الاقتصادية والاجتماعية الزراعية",
+   "name": "العلوم الاقتصادية والاجتماعية الزراعية",
+   "levels": {
+    "3": {
+     "1": [
+      {
+       "code": "02325",
+       "title": "أساسيات علم الاجتماع الريفي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02303",
+       "title": "دراسات الجدوى الاقتصادية للمشروعات الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02305",
+       "title": "مبادئ الاحصاء الاقتصادي والاجتماعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02345",
+       "title": "مبادئ الإرشاد الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "02304",
+       "title": "التسويق الزراعي الالكترونى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02101",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02344",
+       "title": "البرامج والمشروعات الإرشادية الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02324",
+       "title": "تنظيم وتنمية المجتمع الريفي المحلى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02306",
+       "title": "اقتصاديات البيئة والموارد الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "07315",
+       "title": "إنتاج المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02346",
+       "title": "المعينات السمعية والبصرية الإرشادية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02326",
+       "title": "التحليل الديموجرافي للمجتمع الريفي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02308",
+       "title": "اقتصاديات الإنتاج الحيواني والداجنى والسمكي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02307",
+       "title": "بحث فى مجال العلوم الاقتصادية الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06305",
+       "title": "حشرات اقتصادية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02327",
+       "title": "تحليل المنظمات والمؤسسات الاجتماعية الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02347",
+       "title": "تخطيط وتقييم البرامج الإرشادية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02309",
+       "title": "اقتصاديات الصناعات الغذائية والألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02310",
+       "title": "التعاون الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02311",
+       "title": "السياسات والبرامج الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02348",
+       "title": "الوسائل الإرشادية الإعلامية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02349",
+       "title": "الإرشاد الزراعى ونشر المبتكرات الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02328",
+       "title": "التنمية الريفية المستدامة وتطبيقاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02329",
+       "title": "تنمية المشروعات الريفية الصغيرة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02330",
+       "title": "ريادة الأعمال الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "02411",
+       "title": "إدارة الأعمال المزرعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02102",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02413",
+       "title": "اقتصاديات الإنتاج الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02101",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02415",
+       "title": "المحاسبة الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02417",
+       "title": "اقتصاديات الأسعار الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02453",
+       "title": "الإرشاد الزراعي الاقتصادي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02345",
+       "type": "أساسية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02451",
+       "title": "القيادة في العمل الارشادي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02345",
+       "type": "أساسية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02455",
+       "title": "الإرشاد الزراعي والتنمية الريفية المجتمع الريفى والتنمية الاقتصادية والبشرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02431",
+       "title": "النظريات الاجتماعية وتطبيقاتها الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02435",
+       "title": "المجتمع الريفى والتنمية الاقتصادية والبشرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02433",
+       "title": "تجميع وتحليل البيانات الاجتماعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "02450",
+       "title": "المناهج الإرشادية الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02345",
+       "type": "أساسية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02454",
+       "title": "أساسيات إدارة العمل الإرشادى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02451",
+       "type": "أساسية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02452",
+       "title": "الإرشاد الزراعي الإلكتروني",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "00404",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02434",
+       "title": "الإحصاء الاجتماعي وتطبيقاته",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02432",
+       "title": "تحليل المشكلات الاجتماعية والبيئية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02436",
+       "title": "ديناميكيات التغير الاجتماعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02412",
+       "title": "اقتصاديات التنمية الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02102",
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "02418",
+       "title": "اقتصاديات المحاصيل الحقلية والبستانية موضوعات مختارة في مجال التعليم والإرشاد الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02435",
+       "title": "المجتمع الريفى والتنمية الاقتصادية والبشرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02432",
+       "title": "تحليل المشكلات الاجتماعية والبيئية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02452",
+       "title": "الإرشاد الزراعي الإلكتروني",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02458",
+       "title": "المعارض الإرشادية الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02436",
+       "title": "ديناميكيات التغير الاجتماعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02419",
+       "title": "اقتصاديات التمويل والائتمان الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02420",
+       "title": "التشريعات والضرائب الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02457",
+       "title": "الإرشاد الزراعي وتعليم الكبار",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05310",
+       "title": "نظم الإنتاج الحيواني والداجني والسمكي الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08309",
+       "title": "بيئة المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02414",
+       "title": "التجارة الزراعية الدولية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02417",
+       "title": "اقتصاديات الأسعار الزراعية الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الإرشاد الزراعي"
+      },
+      {
+       "code": "02437",
+       "title": "تنمية الموارد البشرية والريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02438",
+       "title": "لغة البحث الاجتماعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02439",
+       "title": "النظريات والمناهج الدولية في التنمية الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02440",
+       "title": "تخطيط برامج التنمية الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02441",
+       "title": "تنمية المجتمعات الريفية المستحدثة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02442",
+       "title": "خدمة المجتمع وتنمية البيئة الريفية الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02451",
+       "title": "القيادة في العمل الارشادي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02345",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02455",
+       "title": "الإرشاد الزراعي والتنمية الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02325",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02415",
+       "title": "المحاسبة الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02454",
+       "title": "أساسيات إدارة العمل الارشادى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02434",
+       "title": "الإحصاء الاجتماعي وتطبيقاته",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    }
+   }
+  },
+  "علوم وتكنولوجيا الأغذية والألبان": {
+   "id": "علوم وتكنولوجيا الأغذية والألبان",
+   "name": "علوم وتكنولوجيا الأغذية والألبان",
+   "levels": {
+    "3": {
+     "1": [
+      {
+       "code": "03303",
+       "title": "كيمياء وتحليل الأغذية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03305",
+       "title": "أساسيات تغذية الإنسان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03307",
+       "title": "اللبن السائل ومعاملاته",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03309",
+       "title": "تكنولوجيا البادئات والالبان المتخمرة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "03304",
+       "title": "تكنولوجيا حفظ الأغذية والألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "03202",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03306",
+       "title": "ميكروبيولوجيا الأغذية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03308",
+       "title": "مراقبة جودة الاغذية والالبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "03303",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03310",
+       "title": "المنتجات اللبنية المشابهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "03311",
+       "title": "القواعد الصحية لمصانع الأغذية والألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03312",
+       "title": "تكنولوجيا البقوليات ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03313",
+       "title": "الخواص الحسية والطبيعية للأغذية والألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08301",
+       "title": "إنتاج المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02309",
+       "title": "اقتصاديات الصناعات الغذائية والألبان السموم الميكروبية والملوثات البيئية فى تصنيع الأغذية والألبان ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03316",
+       "title": "تكنولوجيا الإنزيمات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03317",
+       "title": "تكنولوجيا الألبان ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03318",
+       "title": "الألبان فى المنتجات غير اللبنية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03319",
+       "title": "تكنولوجيا الترشيح الفوقى لللبن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03314",
+       "title": "الصفات الريولوجية لمنتجات الألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "03417",
+       "title": "ميكروبيولوجيا الألبان ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "03307",
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03419",
+       "title": "تكنولوجيا الجبن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03421",
+       "title": "كيمياء وتحليل الألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "03303",
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03437",
+       "title": "تكنولوجيا تعبئة وتغليف الألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03409",
+       "title": "تكنولوجيا الحبوب ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03411",
+       "title": "تكنولوجيا الحفظ بالتبريد والتجميد والتجفيف",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03451",
+       "title": "تكنولوجيا تعبئة وتغليف الأغذية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03415",
+       "title": "التخمرات الصناعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الأغذية"
+      }
+     ],
+     "2": [
+      {
+       "code": "03422",
+       "title": "المنتجات اللبنية الدهنية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03424",
+       "title": "الألبان المركزة والمكثفة والمجففة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03426",
+       "title": "تكنولوجيا المثلوجات اللبنية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "00404",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03410",
+       "title": "تكنولوجيا الزيوت والدهون ومنتجاتها والسمكية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03414",
+       "title": "تكنولوجيا السكر ومنتجاته",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03419",
+       "title": "تكنولوجيا الجبن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "تكنولوجيا الأغذية"
+      }
+     ],
+     "elective": [
+      {
+       "code": "02304",
+       "title": "التسويق الزراعي الالكترونى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02101",
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03445",
+       "title": "سلامة وتخزين الألبان ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03446",
+       "title": "موضوعات مختارة فى مجال تصنيع الألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03413",
+       "title": "التخمرات الصناعية اللبنية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "01444",
+       "title": "هندسة تصنيع الأغذية تشريعات التفتيش على تصنيع وتداول الألبان ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03441",
+       "title": "انشاء وادارة مصانع الألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03447",
+       "title": "المكونات غير اللبنية فى صناعة الألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03448",
+       "title": "تكنولوجيا نواتج اللبن الثانوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "05402",
+       "title": "فسيولوجيا التناسل وادرار اللبن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03440",
+       "title": "التحكم البيئى فى مصانع الألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03442",
+       "title": "المنتجات اللبنية الوظيفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "05462",
+       "title": "إنتاج اللحم واللبن والبيض الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الألبان"
+      },
+      {
+       "code": "03450",
+       "title": "سلامة وتخزين الغذاء",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03449",
+       "title": "موضوعات مختارة فى مجال تصنيع الأغذية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03452",
+       "title": "انشاء وادارة مصانع الاغذية الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03415",
+       "title": "التخمرات الصناعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03416",
+       "title": "الألبان المجففة والمكثفة والمثلوجات اللبنية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03411",
+       "title": "تكنولوجيا الحفظ بالتبريد والتجميد والتجفيف",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03414",
+       "title": "تكنولوجيا السكر ومنتجاته",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03434",
+       "title": "سلامة وتخزين الغذاء والألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      },
+      {
+       "code": "03453",
+       "title": "انشاء وادارة مصانع الاغذية والألبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "تكنولوجيا الأغذية"
+      }
+     ]
+    }
+   }
+  },
+  "الإنتاج الحيواني والداجنى والسمكي": {
+   "id": "الإنتاج الحيواني والداجنى والسمكي",
+   "name": "الإنتاج الحيواني والداجنى والسمكي",
+   "levels": {
+    "3": {
+     "1": [],
+     "2": [],
+     "elective": [
+      {
+       "code": "05309",
+       "title": "مواد العلف",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05310",
+       "title": "نظم الإنتاج الحيواني والداجني والسمكي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05311",
+       "title": "رعاية وإنتاج الأرانب",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05312",
+       "title": "علم الأسماك",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05313",
+       "title": "نظم الاستزراع السمكى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05314",
+       "title": "إنتاج ورعاية أمهات البيض واللحم",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05315",
+       "title": "بيئة مائية وجودة مياه الإستزراع السمكى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05316",
+       "title": "الانتخاب وتطبيقاته فى الحيوانات المزرعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05317",
+       "title": "هندسة الاستزراع المائى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05318",
+       "title": "الإستزراع البحري",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05319",
+       "title": "أمراض الأسماك والقشريات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "05401",
+       "title": "رعاية وإنتاج ماشية اللبن واللحم",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05403",
+       "title": "رعاية وانتاج الجاموس",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05405",
+       "title": "تربية وتحسين الحيوان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05407",
+       "title": "صحة وأمراض الحيوان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05421",
+       "title": "تكنولوجيا إنتاج دجاج اللحم",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05423",
+       "title": "التفريخ وإنتاج الكتاكيت",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "05303",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05425",
+       "title": "صحة وأمراض الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05427",
+       "title": "التطورات الحديثة في علوم الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05441",
+       "title": "ميتابولزم العناصر الغذائية والطاقة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05443",
+       "title": "تغذية اسماك وقشريات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "05305",
+       "type": "أساسية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05445",
+       "title": "تربية وتحسين الأسماك والقشريات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05447",
+       "title": "فسيولوجي أسماك",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "إنتاج سمكي"
+      }
+     ],
+     "2": [
+      {
+       "code": "05402",
+       "title": "فسيولوجيا التناسل وادرار اللبن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "05307",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05404",
+       "title": "التغذية التطبيقية لحيوانات اللحم واللبن التقنية الحيوية وتطبيقاتها في مجال الإنتاج الحيواني",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00404",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05422",
+       "title": "تربية وتحسين الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "05308",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05424",
+       "title": "تكنولوجيا إنتاج دجاج البيض",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05426",
+       "title": "رعاية وإنتاج الطيور الثانوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05442",
+       "title": "التفريخ وحضانة الأسماك",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05444",
+       "title": "انتاج الغذاء الطبيعى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05446",
+       "title": "انتاج اسماك وقشريات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "05305",
+       "type": "أساسية",
+       "track": "إنتاج سمكي"
+      }
+     ],
+     "elective": [
+      {
+       "code": "05408",
+       "title": "علم المناعة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05409",
+       "title": "الجدوى الفنية لمشاريع الانتاج الحيوانى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05410",
+       "title": "الاخصاب المعملي ونقل الأجنة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05411",
+       "title": "ميتابولزم العناصر الغذائية في المجترات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05412",
+       "title": "الذبائح والقطعيات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05413",
+       "title": "المعايير الوراثية فى تربية الحيوان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05414",
+       "title": "طرق التحليل الغذائى والعينات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05415",
+       "title": "التغذية التطبيقية للأغنام والماعز",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05416",
+       "title": "رعاية وانتاج الإبل",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05417",
+       "title": "الإضافات الغذائية والأعلاف غير التقليدية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05418",
+       "title": "التلقيح الصناعي واختيار الطلائق",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05419",
+       "title": "ميكروبيولوجى الكرش والقناة الهضمية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05420",
+       "title": "فسيولوجيا الغدد الصماء والجهاز العصبى الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05428",
+       "title": "فسيولوجيا الدم وسوائل الجسم",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05429",
+       "title": "منتجات الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05430",
+       "title": "الأمان الحيوي في مزارع الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05431",
+       "title": "الإضافات الغذائية وغير الغذائية للدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05432",
+       "title": "فسيولوجيا الاقلمة والغدد الصماء",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05433",
+       "title": "التغذية التطبيقية للدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05434",
+       "title": "المجازر وملحقاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05435",
+       "title": "التلقيح الصناعي واختيار الديوك",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05436",
+       "title": "التقنية الحيوية وتطبيقاتها في مجال الانتاج الداجني",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05437",
+       "title": "ميتابولزم العناصر الغذائية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05438",
+       "title": "التحسين الوراثي للصفات الكمية في الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05439",
+       "title": "المناعة في الطيور",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05440",
+       "title": "مصانع وتصنيع علف الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05462",
+       "title": "إنتاج اللحم واللبن والبيض الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05448",
+       "title": "تكنولوجيا تصنيع الأعلاف وتكوين العلائق",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05449",
+       "title": "علم اللافقاريات المائية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05450",
+       "title": "موضوعات خاصة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05451",
+       "title": "التناسل فى الأسماك",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05452",
+       "title": "بيولوجي اسماك وقشريات التقنية الحيوية في مجال التفريخ ونظم الاستزراع السمكي فسيولوجي المناعة والاجهاد والأليات البيولوجية في الأسماك",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05455",
+       "title": "انتاج القشريات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05456",
+       "title": "اساسيات انتاج ورعاية اسماك الزينة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05457",
+       "title": "إدارة جودة مياه المفرخات والمزراع السمكية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05458",
+       "title": "الأغذية الحية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05459",
+       "title": "التغيرات المناخية والثروة السمكية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05460",
+       "title": "الزراعة السمكية العضوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      },
+      {
+       "code": "05461",
+       "title": "الأمان الحيوي في المزارع السمكية الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "إنتاج سمكي"
+      }
+     ]
+    }
+   }
+  },
+  "وقاية النبات": {
+   "id": "وقاية النبات",
+   "name": "وقاية النبات",
+   "levels": {
+    "3": {
+     "1": [
+      {
+       "code": "06307",
+       "title": "أساسيات مكافحة الآفات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "06305",
+       "title": "حشرات اقتصادية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06227",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "04307",
+       "title": "امراض محاصيل الحقل",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "04309",
+       "title": "أمراض محاصيل الخضر",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [],
+     "elective": [
+      {
+       "code": "06320",
+       "title": "التقييم الحيوي للمبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06322",
+       "title": "فسيولوجي حشرات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06227",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04308",
+       "title": "أمراض أشجار الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06306",
+       "title": "السموم البيئية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06303",
+       "title": "كيمياء المركبات العطرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06102",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06305",
+       "title": "كيمياء فيزيائية متقدمة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06101",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06335",
+       "title": "الحشرات الناقلة لامراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06334",
+       "title": "تربية نحل العسل ودودة الحرير",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06309",
+       "title": "مقاومة الآفات للمبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04314",
+       "title": "وراثة العشائر والوراثة الكمية الزراعى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06325",
+       "title": "مورفولوجيا وتقسيم الأكاروسات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06326",
+       "title": "فسيولوجي حيوان عام",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04312",
+       "title": "بيولوجيا الخلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04311",
+       "title": "طرق مقاومة امراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04310",
+       "title": "طرق دراسة امراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04313",
+       "title": "وراثة كيمياء الخلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "06401",
+       "title": "كيمياء المبيدات الحشرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06403",
+       "title": "مبيدات الحشائش",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06405",
+       "title": "تحليل متبقيات المبيدات استخدام التكنولوجيا الحيوية في مكافحة الحشرات والأمراض النباتية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06202",
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06409",
+       "title": "بيئة الحشرات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06305",
+       "type": "أساسية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06411",
+       "title": "مورفولوجيا وتقسيم الحشرات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06227",
+       "type": "أساسية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06413",
+       "title": "المكافحة الحيوية للآفات استخدام التكنولوجيا الحيوية في مكافحة الحشرات والأمراض النباتية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06305",
+       "type": "أساسية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "04417",
+       "title": "تقسيم الفطريات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04419",
+       "title": "أمراض النبات البكتيرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04421",
+       "title": "امراض النبات النيماتودية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04423",
+       "title": "استخدام التكنولوجيا الحيوية فى مقاومة الامراض",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      }
+     ],
+     "2": [
+      {
+       "code": "06402",
+       "title": "المبيدات الفطرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06404",
+       "title": "تكنولوجيا تجهيز المبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06406",
+       "title": "سمية المبيدات الحشرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "00404",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06408",
+       "title": "الحشرات الطبية والبيطرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06305",
+       "type": "أساسية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06410",
+       "title": "الاكاروسات الاقتصادية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06305",
+       "type": "أساسية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06412",
+       "title": "أفات الحبوب المخزونة وطرق مكافحتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "04416",
+       "title": "أمراض النبات الفيروسية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04418",
+       "title": "أمراض النبات البيئية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04420",
+       "title": "أمراض ما بعد الحصاد",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "00400",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": "أمراض النبات"
+      }
+     ],
+     "elective": [
+      {
+       "code": "06415",
+       "title": "مبيدات القوارض",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06416",
+       "title": "المبيدات النيماتودية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06417",
+       "title": "المكافحة الآمنة في الزراعات المحمية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06410",
+       "title": "الاكاروسات الاقتصادية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06418",
+       "title": "أفات محاصيل الخضر وطرق مكافحتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "04424",
+       "title": "أمراض نباتات الزينة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06420",
+       "title": "مبيدات الاكاروس والقراد",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06419",
+       "title": "أفات أشجار الفاكهة وطرق مكافحتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06412",
+       "title": "أفات الحبوب المخزونة وطرق مكافحتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06422",
+       "title": "أفات الأشجار الخشبية وطرق مكافحتها وطرق مكافحتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "08410",
+       "title": "أساسيات التربية لمقاومة الآفات الاختيارية فى الفصل الدراسى الثانى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "كيمياء وسمية المبيدات"
+      },
+      {
+       "code": "06414",
+       "title": "التقنية الحيوية وحماية البيئة من الملوثات الكيماوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06406",
+       "title": "سمية المبيدات الحشرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06423",
+       "title": "الحيوان الزراعى العام",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06402",
+       "title": "المبيدات الفطرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "06424",
+       "title": "تجهيز المبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "08301",
+       "title": "إنتاج المحاصيل الحقلية الاختيارية فى الفصل الدراسى الثانى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "الحشرات الاقتصادية"
+      },
+      {
+       "code": "04422",
+       "title": "موضوعات مستحدثة فى أمراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04425",
+       "title": "أمراض المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04426",
+       "title": "امراض النبات العام",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04427",
+       "title": "فسيولوجى فطر",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04428",
+       "title": "فسيولوجيا البكتيريا",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04429",
+       "title": "فسيولوجيا التطفل ومقاومة النباتات للأمراض",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04430",
+       "title": "المناعة النباتية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04431",
+       "title": "محاكاة التشخيص الحقلي لأمراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04432",
+       "title": "أمراض النبات الحجرية والانواع الدخيلة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04433",
+       "title": "تغير المناخ والزراعة الذكية مناخيًا",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04434",
+       "title": "الدلائل والطرق الحديثة فى تشخيص وادارة الامراض النباتية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04435",
+       "title": "تصميم وتحليل تجارب أمراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04436",
+       "title": "تشريح النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04437",
+       "title": "تقسيم النباتات الزهرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04438",
+       "title": "الوراثة الميكروبية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04439",
+       "title": "وراثة الطفرات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04440",
+       "title": "الخمائر",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04441",
+       "title": "أساسيات أمراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "04442",
+       "title": "الزراعة المستدامة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "07306",
+       "title": "فسيولوجيا أشجار وثمار الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "07315",
+       "title": "انتاج المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": "أمراض النبات"
+      },
+      {
+       "code": "06409",
+       "title": "بيئة الحشرات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06305",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06411",
+       "title": "مورفولوجيا وتقسيم الحشرات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06227",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06403",
+       "title": "مبيدات الحشائش",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06405",
+       "title": "تحليل متبقيات المبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06202",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04311",
+       "title": "طرق مقاومة أمراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04419",
+       "title": "أمراض النبات البكتيرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04416",
+       "title": "أمراض النبات الفيروسية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04420",
+       "title": "امراض ما بعد الحصاد",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06408",
+       "title": "الحشرات الطبية والبيطرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06305",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06404",
+       "title": "تكنولوجيا تجهيز المبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    }
+   }
+  },
+  "البساتين": {
+   "id": "البساتين",
+   "name": "البساتين",
+   "levels": {
+    "3": {
+     "1": [
+      {
+       "code": "07301",
+       "title": "إنتاج الفاكهة متساقطة الأوراق",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07202",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07305",
+       "title": "إنتاج الزهور ونباتات الزينة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07202",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07303",
+       "title": "إنتاج محاصيل الخضر",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07202",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07307",
+       "title": "تربية المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "07302",
+       "title": "الزراعات المحمية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07306",
+       "title": "فسيولوجيا أشجار وثمار الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07201",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07304",
+       "title": "نباتات الزينة والديكور الداخلي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07308",
+       "title": "إنتاج بذور محاصيل الخضر",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "07309",
+       "title": "إنتاج الفاكهة في الصحراء",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07310",
+       "title": "أساسيات إنتاج العنب",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07311",
+       "title": "تقنيات إكثار الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07312",
+       "title": "أساسيات الاجهاد البيئي للفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07313",
+       "title": "نباتات الزينة الخشبية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07314",
+       "title": "النباتات العشبية المزهرة والمسطحات الخضراء",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07315",
+       "title": "إنتاج المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08404",
+       "title": "انتاج محاصيل العلف والمراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08311",
+       "title": "تقسيم نباتات المحاصيل والحشائش",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02345",
+       "title": "مبادئ الإرشاد الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01311",
+       "title": "خصوبة وتسميد الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08310",
+       "title": "التربية لتحمل الاجهاد",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01432",
+       "title": "تطبيقات الحاسب الألى فى الاراضى والمياه",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03303",
+       "title": "كيمياء وتحليل الأغذية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01308",
+       "title": "تغذية نبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "07401",
+       "title": "النباتات الطبية والعطرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07403",
+       "title": "تداول وتخزين المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07405",
+       "title": "إنتاج الفاكهة مستديمة الخضرة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07306",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07407",
+       "title": "فسيولوجيا المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07201",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "07402",
+       "title": "إنتاج محاصيل الفاكهة غير التقليدية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07404",
+       "title": "تصميم وتنسيق الحدائق",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07406",
+       "title": "إنتاج محاصيل الخضر غير التقليدية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00400",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "07408",
+       "title": "أساسيات زراعة الانسجة النباتية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07409",
+       "title": "منظمات النمو في الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07410",
+       "title": "إنتاج الموالح",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07411",
+       "title": "الهندسة الحيوية وتطوير الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07412",
+       "title": "إنتاج خضر عضوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07413",
+       "title": "أساسيات تنسيق المدن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08409",
+       "title": "تداول وتخزين الحاصلات الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06307",
+       "title": "أساسيات مكافحة الآفات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01314",
+       "title": "الري والصرف الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08408",
+       "title": "التقنيات الحديثة في تربية النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01332",
+       "title": "آلات زراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08410",
+       "title": "أساسيات التربية لمقاومة الآفات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02421",
+       "title": "تقييم المشروعات الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04424",
+       "title": "أمراض نباتات الزينة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04308",
+       "title": "أمراض أشجار الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04309",
+       "title": "أمراض محاصيل الخضر الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    }
+   }
+  },
+  "المحاصيل": {
+   "id": "المحاصيل",
+   "name": "المحاصيل",
+   "levels": {
+    "3": {
+     "1": [
+      {
+       "code": "08301",
+       "title": "إنتاج المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08303",
+       "title": "أساسيات تربية النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08305",
+       "title": "نظم التكثيف الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08309",
+       "title": "بيئة المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "08302",
+       "title": "إنتاج محاصيل الأراضي الجديدة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08304",
+       "title": "إنتاج محاصيل البقول",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08306",
+       "title": "مبادئ الزراعة المستدامة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08310",
+       "title": "التربية لتحمل الاجهاد",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "07309",
+       "title": "إنتاج الفاكهة في الصحراء أساسيات انتاج وتحسين المحاصيل باستخدام زراعة الأنسجة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08311",
+       "title": "تقسيم نباتات المحاصيل والحشائش",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02345",
+       "title": "مبادئ الإرشاد الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01311",
+       "title": "خصوبة وتسميد الأراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08308",
+       "title": "انتاج المحاصيل الطبية وغير التقليدية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07304",
+       "title": "نباتات الزينة والديكور الداخلي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04307",
+       "title": "أمراض محاصيل الحقل",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06307",
+       "title": "أساسيات مكافحة الآفات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01332",
+       "title": "آلات زراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01314",
+       "title": "الري والصرف الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "08401",
+       "title": "إنتاج وتكنولوجيا محاصيل الحبوب",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08403",
+       "title": "فسيولوجيا المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08405",
+       "title": "تربية المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08407",
+       "title": "إنتاج وجودة التقاوى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [
+      {
+       "code": "08402",
+       "title": "إنتاج وتكنولوجيا محاصيل الألياف",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08404",
+       "title": "انتاج محاصيل العلف والمراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08408",
+       "title": "التقنيات الحديثة في تربية النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00404",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "elective": [
+      {
+       "code": "08409",
+       "title": "تداول وتخزين الحاصلات الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07302",
+       "title": "الزراعات المحمية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07410",
+       "title": "إنتاج الموالح",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07412",
+       "title": "إنتاج خضر عضوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07408",
+       "title": "أساسيات زراعة الانسجة النباتية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08410",
+       "title": "أساسيات التربية لمقاومة الآفات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02421",
+       "title": "تقييم المشروعات الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07409",
+       "title": "منظمات النمو في الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07404",
+       "title": "تصميم وتنسيق الحدائق",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06413",
+       "title": "المكافحة الحيوية للآفات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01432",
+       "title": "تطبيقات الحاسب الألى فى الاراضى والمياه",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03414",
+       "title": "تكنولوجيا السكر ومنتجاته الاختيارية فى الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    }
+   }
+  },
+  "الإنتاج الزراعي": {
+   "id": "الإنتاج الزراعي",
+   "name": "الإنتاج الزراعي",
+   "levels": {
+    "3": {
+     "1": [
+      {
+       "code": "02345",
+       "title": "مبادئ الإرشاد الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "04441",
+       "title": "أساسيات امراض النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "04101",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "06307",
+       "title": "أساسيات مكافحة الافات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07305",
+       "title": "إنتاج الزهور ونباتات الزينة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07202",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08301",
+       "title": "انتاج المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [],
+     "elective": [
+      {
+       "code": "01314",
+       "title": "الري والصرف الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "02304",
+       "title": "التسويق الزراعي الالكترونى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02101",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03304",
+       "title": "تكنولوجيا حفظ الاغذية والالبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "03202",
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05464",
+       "title": "إنتاج ورعاية الاسماك",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07302",
+       "title": "الزراعات المحمية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "06305",
+       "title": "حشرات اقتصادية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "06227",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02330",
+       "title": "ريادة الأعمال الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07303",
+       "title": "إنتاج محاصيل الخضر",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "07202",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05304",
+       "title": "الاستزراع المائي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08302",
+       "title": "إنتاج محاصيل الأراضي الجديدة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08306",
+       "title": "مبادئ الزراعة المستدامة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02303",
+       "title": "دراسات الجدوى الاقتصادية للمشروعات الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08303",
+       "title": "اساسيات تربية النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01308",
+       "title": "تغذية النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03305",
+       "title": "أساسيات تغذية الإنسان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02328",
+       "title": "التنمية الريفية المستدامة وتطبيقاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01332",
+       "title": "آلات زراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06334",
+       "title": "تربية نحل العسل ودودة الحرير",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04316",
+       "title": "تقنيات الهندسة الوراثية فى الإنتاج الزراعي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06309",
+       "title": "مقاومة الآفات للمبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06306",
+       "title": "السموم البيئية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "03308",
+       "title": "مراقبة جودة الاغذية والالبان",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07306",
+       "title": "فسيولوجيا أشجار وثمار الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02346",
+       "title": "المعينات السمعية والبصرية الإرشادية الفصل الدراسى الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    },
+    "4": {
+     "1": [
+      {
+       "code": "01425",
+       "title": "استصلاح وإدارة الموارد الأرضية الزراعى",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05465",
+       "title": "انتاج ورعاية الدواجن",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "03317",
+       "title": "تكنولوجيا الألبان ومنتجاتها",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00401",
+       "title": "تدريب ميداني",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00403",
+       "title": "تخطيط مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      }
+     ],
+     "2": [],
+     "elective": [
+      {
+       "code": "05401",
+       "title": "رعاية وانتاج ماشية اللبن واللحم",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "06404",
+       "title": "تكنولوجيا تجهيز المبيدات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "08405",
+       "title": "تربية المحاصيل الحقلية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "07414",
+       "title": "إنتاج الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "00404",
+       "title": "مشروع التخرج",
+       "credits": null,
+       "lecture": null,
+       "practical": null,
+       "prereq": null,
+       "type": "أساسية",
+       "track": null
+      },
+      {
+       "code": "05463",
+       "title": "إنتاج الحيوانات المزرعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "05426",
+       "title": "رعاية وإنتاج الطيور الثانوية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02411",
+       "title": "إدارة الأعمال المزرعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": "02102",
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "01430",
+       "title": "الكيمياء الحيوية للاراضي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02415",
+       "title": "المحاسبة الزراعية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04425",
+       "title": "أمراض المحاصيل البستانية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "06417",
+       "title": "المكافحة الآمنة في الزراعات المحمية استخدام التكنولوجيا الحيوية في مكافحة الحشرات والأمراض النباتية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "04420",
+       "title": "أمراض ما بعد الحصاد",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02453",
+       "title": "الإرشاد الزراعي الاقتصادي",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02437",
+       "title": "تنمية الموارد البشرية والريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "02442",
+       "title": "خدمة المجتمع وتنمية البيئة الريفية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07302",
+       "title": "الزراعات المحمية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07409",
+       "title": "منظمات النمو في الفاكهة",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07401",
+       "title": "النباتات الطبية والعطرية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07406",
+       "title": "إنتاج محاصيل الخضر غير التقليدية",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "08408",
+       "title": "التقنيات الحديثة في تربية النبات",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      },
+      {
+       "code": "07404",
+       "title": "تصميم وتنسيق الحدائق الثانى.",
+       "credits": 3,
+       "lecture": 2,
+       "practical": 2,
+       "prereq": null,
+       "type": "اختيارية",
+       "track": null
+      }
+     ]
+    }
+   }
+  }
+ }
+}
