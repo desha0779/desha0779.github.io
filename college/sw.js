@@ -1,4 +1,4 @@
-const CACHE = 'zra3a-v2';
+const CACHE = 'zra3a-v3';
 const SHELL = [
   './', './index.html', './app.css', './app.js', './curriculum.json', './exams.json',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', '../fonts.css'
@@ -18,19 +18,12 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => { });
-      return res;
-    }).catch(() => caches.match('./index.html')));
-    return;
-  }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+  // network-first: always fresh when online, cached copy offline
+  e.respondWith(fetch(req).then(res => {
     const copy = res.clone();
     caches.open(CACHE).then(c => c.put(req, copy)).catch(() => { });
     return res;
-  }).catch(() => hit)));
+  }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html'))));
 });
 
 self.addEventListener('notificationclick', e => {
