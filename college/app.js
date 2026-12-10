@@ -368,7 +368,7 @@ $$('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.goto)));
 
 function render() {
   const line = LEVELS[S.profile.level] + (S.profile.program ? ' — ' + S.profile.program : '');
-  $('#profileLine').textContent = line + ' · Leader';
+  $('#profileLine').textContent = line + (S.profile.group ? ' · مجموعة ' + S.profile.group : '');
   if (ui.view === 'today') renderToday();
   if (ui.view === 'schedule') renderSchedule();
   if (ui.view === 'attendance') renderAttendance();
