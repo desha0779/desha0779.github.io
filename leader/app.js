@@ -723,7 +723,7 @@ function bookSheet(b) {
   ].filter(r => r[1]);
   const groups = refGroups(b);
   const refsHtml = groups.length
-    ? groups.map(g => `<p class="refhead">${esc(g.label || 'مراجع')}</p><ol class="refs">${(g.items || []).map(t => `<li>${linkify(t)}</li>`).join('')}</ol>`).join('')
+    ? groups.map(g => `<p class="refhead">${esc(g.label || 'مراجع')}</p><ol class="refs">${(g.items || []).map(t => `<li dir="auto">${linkify(t)}</li>`).join('')}</ol>`).join('')
     : `<div class="empty" style="padding:18px"><b>مفيش مراجع مسجلة للكتاب ده</b><br>${esc(((b.notes || [])[0]) || 'لو عندك صفحة المراجع ابعتها وأنا أضيفها.')}</div>`;
   const body = `
     ${b.cover ? `<img class="bookcover" src="${esc(b.cover)}" alt="غلاف ${esc(b.title)}" loading="lazy">` : ''}
