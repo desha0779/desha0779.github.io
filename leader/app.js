@@ -201,7 +201,9 @@ function importTimetable() {
     g[day].forEach(e => {
       const dup = S.sessions.some(s => s.code === e.code && Number(s.day) === di && s.start === e.start);
       if (dup) return;
-      S.sessions.push({ id: uid(), code: e.code || '', title: e.subject, kind: 'lecture', day: String(di), start: e.start, end: e.end, place: e.place, group: S.profile.group });
+      const t = String(e.subject || '');
+      const kind = (t.includes('تطبيقات') && !t.includes('نظري')) ? 'practical' : 'lecture';
+      S.sessions.push({ id: uid(), code: e.code || '', title: e.subject, kind, day: String(di), start: e.start, end: e.end, place: e.place, group: S.profile.group });
       n++;
     });
   });
