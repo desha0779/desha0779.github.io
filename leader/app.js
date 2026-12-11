@@ -487,19 +487,22 @@ function renderInstallCard() {
   const box = document.getElementById('installBox');
   if (!box) return;
   if (isStandalone()) { box.innerHTML = ''; return; }
-  const head = `<div class="card" style="margin-top:12px">
-      <div class="card-head"><div><h3 style="font-size:15.5px">خليها تطبيق على شاشتك</h3>
-        <p class="sub">Leader بيشتغل من غير شريط العنوان، ويفتح من غير نت بعد أول مرة.</p></div></div>`;
+  let action = '';
+  let extra = '';
   if (INSTALL_EVT) {
-    box.innerHTML = head + `<button class="btn block" style="margin-top:12px" data-act="install-app">ثبّت التطبيق</button></div>`;
+    action = `<button class="btn block" style="margin-top:12px" data-act="install-app">ثبّت التطبيق</button>`;
   } else if (isIOS()) {
-    box.innerHTML = head + `<p class="small" style="margin-top:10px">من Safari: اضغط زر المشاركة ⤴ وبعدين «إضافة إلى الشاشة الرئيسية».</p></div>`;
+    extra = `<p class="small" style="margin-top:10px">من Safari: اضغط زر المشاركة ⤴ وبعدين «إضافة إلى الشاشة الرئيسية». لو اللينك مفتوح من واتساب، افتحه في Safari الأول.</p>`;
   } else {
-    box.innerHTML = head + `<p class="small" style="margin-top:10px">من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p></div>`;
+    extra = `<p class="small" style="margin-top:10px">من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>`;
   }
-  if (!isIOS()) {
-    box.innerHTML = box.innerHTML.replace('</div>', `<p class="small" style="margin-top:8px">أو نزّل نسخة أندرويد (APK) وابعتها لصحابك: <a href="leader.apk" download>تنزيل leader.apk</a></p></div>`);
-  }
+  const apk = isIOS() ? '' : `<p class="small" style="margin-top:8px">أو نزّل نسخة أندرويد (APK) وابعتها لصحابك: <a href="leader.apk" download>تنزيل Leader.apk</a></p>`;
+  const help = `<p class="small" style="margin-top:8px"><a href="install.html">طريقة التثبيت خطوة بخطوة</a></p>`;
+  box.innerHTML = `<div class="card" style="margin-top:12px">
+      <div class="card-head"><div><h3 style="font-size:15.5px">خليها تطبيق على شاشتك</h3>
+        <p class="sub">Leader بيشتغل من غير شريط العنوان، ويفتح من غير نت بعد أول مرة.</p></div></div>
+      ${extra}${apk}${action}${help}
+    </div>`;
 }
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INSTALL_EVT = e; renderInstallCard(); });
 window.addEventListener('appinstalled', () => { INSTALL_EVT = null; toast('تمام — Leader اتحط على شاشتك'); renderInstallCard(); });
