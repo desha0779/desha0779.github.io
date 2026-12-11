@@ -497,6 +497,9 @@ function renderInstallCard() {
   } else {
     box.innerHTML = head + `<p class="small" style="margin-top:10px">من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p></div>`;
   }
+  if (!isIOS()) {
+    box.innerHTML = box.innerHTML.replace('</div>', `<p class="small" style="margin-top:8px">أو نزّل نسخة أندرويد (APK) وابعتها لصحابك: <a href="leader.apk" download>تنزيل leader.apk</a></p></div>`);
+  }
 }
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INSTALL_EVT = e; renderInstallCard(); });
 window.addEventListener('appinstalled', () => { INSTALL_EVT = null; toast('تمام — Leader اتحط على شاشتك'); renderInstallCard(); });
