@@ -31,6 +31,7 @@ let CUR = null;
 let EX = null;
 let TH = null;
 let TT = null;
+let BK = null;
 let CUR_INDEX = new Map();
 let ui = { view: 'today', day: todayIdx(), level: '1', sem: '1', program: null, search: '', dept: '', theory: null };
 
@@ -113,6 +114,21 @@ async function loadTimetable() {
     if (cached) TT = JSON.parse(cached);
   }
 }
+async function loadBooks() {
+  try {
+    const res = await fetch('books.json', { cache: 'no-cache' });
+    BK = await res.json();
+    localStorage.setItem('zra3a.books', JSON.stringify(BK));
+  } catch (e) {
+    const cached = localStorage.getItem('zra3a.books');
+    if (cached) BK = JSON.parse(cached);
+  }
+}
+/* الكتب مربوطة بالمستوى + كود المادة، عشان كل كتاب ينزل في مكانه الصح */
+function allBooks() { return (BK && BK.books) || []; }
+function booksFor(code) { return allBooks().filter(b => String(b.code) === String(code)); }
+function booksForLevel(level) { return allBooks().filter(b => String(b.level) === String(level)); }
+
 function levelTT() {
   if (!TT) return null;
   if (S.profile.level === '2' && TT.level2) {
@@ -656,15 +672,44 @@ function renderCourses() {
   if (elective.length) {
     html += `<p class="section-title">مقررات اختيارية (${elective.length})</p><div class="stack">${elective.map(courseRow).join('')}</div>`;
   }
+  const lvBooks = booksForLevel(ui.level);
+  const lvName = LEVELS[ui.level] || '';
+  html += `<p class="section-title">كتب ومراجع ${lvName}${lvBooks.length ? ' (' + lvBooks.length + ')' : ''}</p>`;
+  html += lvBooks.length
+    ? `<div class="stack">${lvBooks.map(bookRow).join('')}</div>`
+    : `<div class="empty"><b>لسه مفيش كتب متسجلة لـ${lvName}.</b><br>الكتب بتتضاف من صور الأغلفة وقوائم المراجع اللي بتوصلني. ابعت صورة الغلاف أو قائمة المراجع وأنا أضيفها هنا.</div>`;
   html += `<p class="small" style="margin-top:14px">المصدر: ${esc(CUR.meta.source)}. راجع الصفحة الرسمية قبل أي قرار.</p>`;
   box.innerHTML = html;
 }
 
+function bookRow(b) {
+  return `<div class="course" data-act="book" data-id="${esc(b.id)}">
+    <span class="code">${esc(b.code || '—')}</span>
+    <h4>${esc(b.title)}</h4>
+    <span class="small">${esc(b.subject || '')}</span>
+    <span class="chev">›</span>
+  </div>`;
+}
+
+function bookSheet(b) {
+  const rows = [
+    ['المادة', b.subject], ['الكود', b.code], ['النوع', b.kind], ['الإعداد', b.author],
+    ['القسم', b.department], ['الكلية', b.faculty], ['العام الدراسي', b.year]
+  ].filter(r => r[1]);
+  const body = `<div class="card tight" style="margin-bottom:12px">
+      ${rows.map((r, i) => `<div class="kv"${i === 0 ? ' style="margin-top:0"' : ''}><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}
+    </div>
+    ${b.note ? `<p class="small">${esc(b.note)}</p>` : ''}
+    ${b.source ? `<p class="small" style="margin-top:10px">المصدر: ${esc(b.source)}</p>` : ''}
+    <p class="small" style="margin-top:10px">الكتاب ده متسجل من صورة الغلاف اللي وصلتني. لو عندك نسخة مختلفة أو إضافة، اكتبها في المادة نفسها.</p>`;
+  openSheet(b.title || 'كتاب', body);
+}
+
 function courseRow(c) {
-  const book = S.books[c.code];
+  const hasBook = S.books[c.code] || booksFor(c.code).length;
   return `<div class="course" data-act="course" data-code="${esc(c.code)}">
     <span class="code">${esc(c.code)}</span>
-    <h4>${esc(c.title)}${book ? ' 📘' : ''}</h4>
+    <h4>${esc(c.title)}${hasBook ? ' 📘' : ''}</h4>
     <span class="small">${c.credits ? c.credits + ' س' : ''}</span>
     <span class="chev">›</span>
   </div>`;
@@ -673,6 +718,14 @@ function courseRow(c) {
 function openCourse(code) {
   const c = CUR_INDEX.get(code) || {};
   const book = S.books[code] || { title: '', note: '' };
+  const refs = booksFor(code);
+  const refHtml = refs.length ? `<div class="card tight" style="margin-bottom:12px">
+      <p class="section-title" style="margin:0 0 6px">الكتاب / المرجع</p>
+      ${refs.map(b => `<div class="kv"><span>${esc(b.kind || 'مرجع')}</span><b>${esc(b.title)}</b></div>
+        ${b.author ? `<div class="kv"><span>الإعداد</span><b>${esc(b.author)}</b></div>` : ''}
+        ${b.year ? `<div class="kv"><span>العام</span><b>${esc(b.year)}</b></div>` : ''}`).join('')}
+      ${refs.some(b => b.note) ? `<p class="small" style="margin-top:8px">${esc(refs.map(b => b.note).filter(Boolean).join(' — '))}</p>` : ''}
+    </div>` : '';
   const body = `
     <div class="card tight" style="margin-bottom:12px">
       <div class="kv" style="margin-top:0"><span>الكود</span><b>${esc(c.code || code)}</b></div>
@@ -682,7 +735,8 @@ function openCourse(code) {
       ${c.program ? `<div class="kv"><span>البرنامج</span><b>${esc(c.program)}</b></div>` : ''}
       ${c.type ? `<div class="kv"><span>النوع</span><b>${esc(c.type)}</b></div>` : ''}
     </div>
-    <div class="field"><label>الكتاب / المرجع</label>
+    ${refHtml}
+    <div class="field"><label>${refs.length ? 'ملاحظاتك على المرجع' : 'الكتاب / المرجع'}</label>
       <input type="text" id="bookTitle" placeholder="اسم الكتاب أو المذكرة" value="${esc(book.title)}"></div>
     <div class="field"><label>ملاحظات</label>
       <textarea id="bookNote" rows="3" placeholder="صفحات، ملاحظات، لينك…">${esc(book.note)}</textarea></div>
@@ -690,7 +744,7 @@ function openCourse(code) {
       <button class="btn" data-act="save-book" data-code="${esc(code)}">حفظ</button>
       <button class="btn ghost" data-act="add-session-for" data-code="${esc(code)}">ضيف للجدول</button>
     </div>
-    <p class="small" style="margin-top:12px">الكتب مش منشورة رسمياً على موقع الكلية، فالمكان ده ليك: اكتب المرجع اللي الدكتور قال عليه.</p>`;
+    <p class="small" style="margin-top:12px">${refs.length ? 'المرجع اللي فوق متسجل من صورة الكتاب اللي اتبعتت. الخانة اللي تحت ليك: اكتب أي ملاحظة أو صفحة أو لينك.' : 'الكتب مش منشورة رسمياً على موقع الكلية، فالمكان ده ليك: اكتب المرجع اللي الدكتور قال عليه.'}</p>`;
   openSheet(c.title || courseTitle(code), body);
 }
 
@@ -938,6 +992,10 @@ document.addEventListener('click', async (e) => {
     S.sessions.push(s); save(); closeSheet(); render(); toast('اتضافت للجدول');
   }
   if (act === 'course') openCourse(btn.dataset.code);
+  if (act === 'book') {
+    const b = allBooks().find(x => String(x.id) === btn.dataset.id);
+    if (b) bookSheet(b);
+  }
   if (act === 'course-att') openCourseAttendance(btn.dataset.code);
   if (act === 'del-att') {
     delete S.attendance[btn.dataset.key]; save(); closeSheet(); renderAttendance(); toast('اتمسح');
@@ -1008,7 +1066,7 @@ $('#btnSettings').addEventListener('click', settingsSheet);
 
 /* ---------------- boot ---------------- */
 async function boot() {
-  await Promise.all([loadCurriculum(), loadExams(), loadTimetable(), loadTheory()]);
+  await Promise.all([loadCurriculum(), loadExams(), loadTimetable(), loadTheory(), loadBooks()]);
   ui.level = S.profile.level;
   ui.program = S.profile.program;
   render();
