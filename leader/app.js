@@ -178,7 +178,9 @@ function officialNext() {
     const list = (g[name] || []).slice().sort((a, b) => toMin(a.start) - toMin(b.start));
     for (const e of list) {
       if (i === 0 && toMin(e.start) <= nowMin) continue;
-      return { session: { title: e.subject, start: e.start, end: e.end, place: e.place, kind: (e.subject || '').includes('تطبيقات') ? 'practical' : 'lecture', code: e.code, official: true }, date: d };
+      const t = e.subject || '';
+      const kind = (t.includes('تطبيقات') && t.includes('نظري')) ? 'mixed' : (t.includes('تطبيقات') ? 'practical' : 'lecture');
+      return { session: { title: e.subject, start: e.start, end: e.end, place: e.place, kind, code: e.code, official: true }, date: d };
     }
   }
   return null;
@@ -494,7 +496,7 @@ function renderToday() {
       <h2 style="margin-top:4px">${esc(nx.session.title)}</h2>
       <p class="sub" style="margin-top:2px">${esc(fmtTime(nx.session.start))} — ${esc(nx.session.end ? fmtTime(nx.session.end) : '')}${nx.session.place ? ' · ' + esc(nx.session.place) : ''}</p>
       <div class="big" style="margin-top:10px">بعد ${esc(cd)}</div>
-      <p class="sub" style="margin-top:2px">${DAYS[(nx.date.getDay() + 1) % 7]} ${fmtDate(nx.date)} · ${nx.session.kind === 'practical' ? 'سكشن/عملي' : 'محاضرة'}</p>
+      <p class="sub" style="margin-top:2px">${DAYS[(nx.date.getDay() + 1) % 7]} ${fmtDate(nx.date)} · ${nx.session.kind === 'practical' ? 'سكشن/عملي' : nx.session.kind === 'mixed' ? 'نظري + تطبيقات' : 'محاضرة'}</p>
     </div>`;
   } else {
     hero = `<div class="card hero"><p class="sub">${esc(dateLine)}</p><h2 style="margin-top:6px">مفيش محاضرات مسجّلة الأسبوع ده</h2><p class="sub" style="margin-top:4px">راجع الجدول أو ضيف محاضرة.</p></div>`;
@@ -1271,7 +1273,7 @@ function wizAct(act, val) {
     ui.level = S.profile.level;
     ui.theory = null;
     save();
-    if (autoEl && autoEl.checked && S.profile.level === '1') importTimetable();
+    if (autoEl && autoEl.checked && groupEntries()) importTimetable();
     wizClose();
     go('today');
     render();
