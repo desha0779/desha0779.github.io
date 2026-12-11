@@ -160,6 +160,32 @@ function groupEntries() {
   if (!L || !S.profile.group || !L.groups[S.profile.group]) return null;
   return L.groups[S.profile.group];
 }
+function officialFor(dayName) {
+  const g = groupEntries();
+  if (!g || !g[dayName]) return [];
+  return g[dayName].slice().sort((a, b) => toMin(a.start) - toMin(b.start));
+}
+function officialNext() {
+  const g = groupEntries();
+  if (!g) return null;
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; i < 8; i++) {
+    const d = addDays(now, i);
+    const name = DAYS[(d.getDay() + 1) % 7];
+    const list = (g[name] || []).slice().sort((a, b) => toMin(a.start) - toMin(b.start));
+    for (const e of list) {
+      if (i === 0 && toMin(e.start) <= nowMin) continue;
+      return { session: { title: e.subject, start: e.start, end: e.end, place: e.place, kind: (e.subject || '').includes('تطبيقات') ? 'practical' : 'lecture', code: e.code, official: true }, date: d };
+    }
+  }
+  return null;
+}
+function officialPill(subject) {
+  const t = String(subject || '');
+  if (t.includes('تطبيقات') && t.includes('نظري')) return '<span class="pill lect">نظري + تطبيقات</span>';
+  if (t.includes('تطبيقات')) return '<span class="pill prac">عملي</span>';
+  return '<span class="pill lect">نظري</span>';
+}
 function importTimetable() {
   const g = groupEntries();
   if (!g) { toast('اختار مجموعتك الأول من الإعدادات'); return; }
@@ -197,7 +223,7 @@ function renderOfficialTimetable() {
     return `<p class="section-title">${esc(day)}</p><div class="stack">` + list.map(e => `<div class="sess">
       <div class="time-col"><b>${esc(fmtTime(e.start))}</b><span>${esc(fmtTime(e.end))}</span></div>
       <div class="sess-body"><h4>${esc(e.subject)}</h4>
-        <div class="meta"><span class="pill lect">نظري/تطبيقات</span><span>${esc(e.place)}</span></div>
+        <div class="meta">${officialPill(e.subject)}<span>${esc(e.place)}</span></div>
         ${e.flag ? `<p class="small" style="margin-top:4px">⚠ ${esc(e.flag)}</p>` : ''}
       </div></div>`).join('') + `</div>`;
   }).join('');
@@ -443,8 +469,10 @@ function renderToday() {
   const dateLine = `${DAYS[di]} ${fmtDate(now)}`;
 
   let hero = '';
-  const nx = nextSession();
-  if (!S.sessions.length) {
+  const officialToday = S.sessions.length ? [] : officialFor(DAYS[di]);
+  const hasOfficial = !!groupEntries();
+  const nx = nextSession() || (hasOfficial ? officialNext() : null);
+  if (!S.sessions.length && !hasOfficial) {
     hero = `<div class="card hero">
       <p class="sub">${esc(dateLine)}</p>
       <h2 style="margin-top:6px">أهلاً 👋</h2>
@@ -454,11 +482,11 @@ function renderToday() {
         <button class="btn ghost" data-act="add-session">ضيف محاضرة</button>
       </div>
     </div>`;
-  } else if (nx) {
+  } else if (!S.sessions.length && nx) {
     const mins = Math.max(0, Math.round((new Date(nx.date.getFullYear(), nx.date.getMonth(), nx.date.getDate(), ...nx.session.start.split(':').map(Number)) - now) / 60000));
     const cd = mins >= 60 ? `${Math.floor(mins / 60)} ساعة${mins % 60 ? ' و' + (mins % 60) + ' دقيقة' : ''}` : `${mins} دقيقة`;
     hero = `<div class="card hero">
-      <p class="sub">${esc(dateLine)}</p>
+      <p class="sub">${esc(dateLine)}${nx.session.official ? ' · الجدول الرسمي — مجموعة ' + esc(S.profile.group || '') : ''}</p>
       <h2 style="margin-top:4px">${esc(nx.session.title)}</h2>
       <p class="sub" style="margin-top:2px">${esc(fmtTime(nx.session.start))} — ${esc(nx.session.end ? fmtTime(nx.session.end) : '')}${nx.session.place ? ' · ' + esc(nx.session.place) : ''}</p>
       <div class="big" style="margin-top:10px">بعد ${esc(cd)}</div>
@@ -483,7 +511,17 @@ function renderToday() {
   $('#todayTop').innerHTML = hero + examAlert;
 
   if (!list.length) {
-    $('#todayList').innerHTML = S.sessions.length
+    if (!S.sessions.length && officialToday.length) {
+      $('#todayList').innerHTML = `<p class="section-title">محاضرات النهاردة — من الجدول الرسمي (مجموعة ${esc(S.profile.group || '')})</p>
+        <div class="stack">${officialToday.map(e => `<div class="sess">
+          <div class="time-col"><b>${esc(fmtTime(e.start))}</b><span>${esc(fmtTime(e.end))}</span></div>
+          <div class="sess-body"><h4>${esc(e.subject)}</h4>
+            <div class="meta">${officialPill(e.subject)}<span>${esc(e.place || '')}</span></div>
+          </div></div>`).join('')}</div>
+        <button class="btn soft" style="margin-top:12px" data-act="import-timetable">حوّل الجدول ده لجدولي (غياب وتنبيهات)</button>`;
+      return;
+    }
+    $('#todayList').innerHTML = (S.sessions.length || hasOfficial)
       ? `<div class="empty">مفيش محاضرات النهاردة.<br>استمتع باليوم 🌿</div>`
       : '';
     return;
