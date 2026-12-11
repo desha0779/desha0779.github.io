@@ -755,7 +755,7 @@ function renderBooks() {
   const years = [{ k: '1', label: 'سنة أولى' }, { k: '2', label: 'سنة تانية' }];
   const counts = {};
   years.forEach(y => { counts[y.k] = booksForLevel(y.k).length; });
-  if (!ui.booksYear || !counts[ui.booksYear]) ui.booksYear = counts['2'] ? '2' : (counts['1'] ? '1' : '2');
+  if (!ui.booksYear || !years.some(y => y.k === ui.booksYear)) ui.booksYear = counts['2'] ? '2' : '1';
   const chips = `<div class="chips" style="margin:4px 0 12px">${years.map(y =>
     `<button class="chip" data-act="books-year" data-year="${y.k}" aria-pressed="${ui.booksYear === y.k}">${y.label}${counts[y.k] ? ' (' + counts[y.k] + ')' : ''}</button>`).join('')}</div>`;
   const list = booksForLevel(ui.booksYear);
