@@ -1,26 +1,349 @@
 {
   "meta": {
     "updated": "2026-12-11",
-    "note": "الكتب والمراجع هنا متجمعة من أغلفة وصفحات المرجع اللي بعتها الطالب. مفيش قائمة كتب رسمية منشورة على موقع الكلية، فأي مادة مش ظاهر لها كتاب معناها إن المرجع بتاعها لسه مجاش.",
-    "levels": {
-      "1": "الفرقة الأولى",
-      "2": "الفرقة الثانية"
-    }
+    "note": "كل كتاب هنا متسجل من صورة غلافه، والمراجع من صور صفحات المراجع في نفس الكتاب. مفيش قائمة كتب رسمية منشورة على موقع الكلية، واللي مش موجود هنا معناه إن صورته لسه مجتش. الترقيم في صفحات المراجع زي ما هو مطبوع في الكتاب.",
+    "levels": { "1": "الفرقة الأولى", "2": "الفرقة الثانية" }
   },
   "books": [
     {
-      "id": "04203-plant-physiology",
-      "code": "04203",
-      "level": "2",
-      "sem": "elective",
-      "subject": "فسيولوجيا النبات العام",
+      "id": "plant-physiology",
       "title": "فسيولوجيا النبات",
-      "kind": "كتاب المقرر",
-      "author": "أعضاء هيئة التدريس بقسم أمراض النبات",
+      "cover": "books/physiology.jpg",
       "department": "قسم أمراض النبات",
       "faculty": "كلية الزراعة — جامعة دمنهور",
       "year": "٢٠٢٦–٢٠٢٧",
-      "source": "غلاف الكتاب (صورة بعتها الطالب)"
+      "level": "2",
+      "levelBasis": "bylaw",
+      "courses": [{ "code": "04203", "title": "فسيولوجيا النبات العام", "level": "2", "term": "elective" }],
+      "refs": { "status": "none" },
+      "notes": ["مفيش صفحة مراجع في اللي اتبعت، فمتسجلش إن ليه مراجع."],
+      "source": "غلاف الكتاب"
+    },
+    {
+      "id": "soils-water",
+      "title": "أساسيات الأراضي والمياه",
+      "cover": "books/soils.jpg",
+      "department": "قسم الموارد الطبيعية والهندسة الزراعية",
+      "faculty": "كلية الزراعة — جامعة دمنهور",
+      "year": "٢٠٢٦–٢٠٢٧",
+      "level": "2",
+      "levelBasis": "bylaw-match",
+      "courses": [{ "code": "01205", "title": "أساسيات علم الأراضى", "level": "2", "term": "1" }],
+      "refs": { "status": "none" },
+      "notes": [
+        "عنوان الغلاف «أساسيات الأراضي والمياه»، واللائحة فيها «أساسيات علم الأراضى» (01205) — ده أقرب مقرر، مش نفس الاسم بالحرف.",
+        "مفيش صفحة مراجع في اللي اتبعت."
+      ],
+      "source": "غلاف الكتاب"
+    },
+    {
+      "id": "horticulture-basics",
+      "title": "أساسيات البساتين",
+      "cover": "books/horticulture.jpg",
+      "department": "قسم البساتين",
+      "faculty": "كلية الزراعة — جامعة دمنهور",
+      "year": "٢٠٢٦–٢٠٢٧",
+      "level": "2",
+      "levelBasis": "bylaw",
+      "courses": [{ "code": "07201", "title": "أساسيات البساتين", "level": "2", "term": "1" }],
+      "refs": {
+        "status": "listed",
+        "groups": [
+          {
+            "label": "المراجع العربية",
+            "items": [
+              "العربي، سناء مرسي، إبراهيم غنيم، مصطفى فليفل، طلعت سليمان، هشام عبد الرازق (٢٠٠٥). أساسيات إنتاج محاصيل الخضر، كلية الزراعة – جامعة الأسكندرية، ٣٩٣ صفحة.",
+              "حسن، أحمد عبد المنعم (١٩٨٨). أساسيات إنتاج الخضر وتكنولوجيا الزراعات المكشوفة والمحمية (الصوبات). الدار العربية للنشر والتوزيع – القاهرة، ٩٢٠ صفحة.",
+              "حسن، أحمد عبد المنعم (١٩٩٧). أساسيات وفسيولوجيا الخضر. المكتبة الأكاديمية – القاهرة، ٩٦٦ صفحة.",
+              "حسن، أحمد عبد المنعم (١٩٩٨). تكنولوجيا إنتاج الخضر. المكتبة الأكاديمية – القاهرة، ٧٢٥ صفحة.",
+              "خلف الله، عبد العزيز محمد، محمد الشال، عبد العزيز الشرقاوي، محمد علي قمر (١٩٨٠). أساسيات وإنتاج الخضر. دار المطبوعات الجديدة – الأسكندرية، ٢٤٣ صفحة."
+            ]
+          },
+          {
+            "label": "المراجع الأجنبية",
+            "items": [
+              "Cooper, A. (1979). The ABC of NFT. Grower Books, London.",
+              "Douglas, J.S. (1985). Advanced Guide to Hydroponics (Soilless Cultivation). Pelham Books, London.",
+              "Fordham, R. and A.G. Biggs (1958). Principle of vegetable crop production. Collins Professional and Technical Book, London. 215p.",
+              "Marschner, H. (1986). Mineral nutrition – higher plants. Academic Press, Harcourt Brace Jovanovich Publisher. p.674.",
+              "Tindall, H.D. (1978). Commercial vegetable growing. Oxford Univ. Press. p.300."
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "صفحة المراجع اللي وصلت كلها عن إنتاج محاصيل الخضر، وده أقرب لقسم البساتين (خضر). الترقيم على الصفحة ناقص رقم ٥ في القائمة الأجنبية، ونقلته زي ما هو.",
+        "الغلاف عليه اسم مكتوب بالقلم، مش جزء من الكتاب."
+      ],
+      "source": "غلاف الكتاب + صفحة المراجع"
+    },
+    {
+      "id": "insects-basics",
+      "title": "أسس علم الحشرات",
+      "cover": "books/insects.jpg",
+      "department": "قسم وقاية النبات",
+      "faculty": "كلية الزراعة — جامعة دمنهور",
+      "year": "٢٠٢٦–٢٠٢٧",
+      "level": "2",
+      "levelBasis": "bylaw-match",
+      "courses": [{ "code": "06227", "title": "أساسيات علم الحشرات", "level": "2", "term": "1" }],
+      "refs": {
+        "status": "listed",
+        "groups": [
+          {
+            "label": "المراجع العربية — النظري",
+            "items": [
+              "مورفولوجي الحشرات (التشريح – التصنيف) – أ.د/ شاكر حماد (١٩٦١).",
+              "مذكرة (الحشرات العامة) إعداد: قسم وقاية النبات – جامعة قناة السويس.",
+              "محاضرات في علم الحشرات العامة – إعداد أعضاء هيئة التدريس – كلية الزراعة – جامعة عين شمس.",
+              "مورفولوجيا علم الحشرات – أ.د/ شاكر محمد حماد – طبعة (١٩٧٤).",
+              "تركيب وتصنيف الحشرات – أ.د/ جورج نصير الله زرق – المكتبة الأكاديمية، الطبعة الأولى ١٩٩٠.",
+              "الحشرات (التركيب والمورفولوجيا) د/ شعبان ١٩٨٨ – الطبعة الثانية – الدار العربية للنشر والتوزيع.",
+              "علم الحشرات – التشريح الخارجي والداخلي – د/ شاكر محمد حماد – الطبعة الأولى ١٩٦٥ – الدار القومية للطباعة والنشر."
+            ]
+          },
+          {
+            "label": "المراجع الأجنبية — النظري",
+            "items": [
+              "Blum, M.S. (1987). Fundamentals of Insect Physiology.",
+              "Essing, E.O. (1958): College Entomology. The McMillan Co. New York.",
+              "Imms, A.D. (1957): Text book of Entomology.",
+              "Matheson, R. (1951) – Entomology for introductory courses. Comstock Publishing Co. New York.",
+              "Robert E. Pfadt (1985): Fundamentals of Applied Entomology.",
+              "Price, P.W. (1984) Insect Ecology, 2nd Edition.",
+              "Snodgrass, R.E. (1935). Principles of Insect Morphology. MC. Graw Hill Book Co. Ltd., London.",
+              "Romoser, W.S and Stoffolano, J.G. (1994) The Science of Entomology, 3rd Edition."
+            ]
+          },
+          {
+            "label": "المراجع العربية — العملي",
+            "items": [
+              "أسس علم الحشرات، أ.د/ خليل عبد الله دراز، د/ محمد عبد القادر منصور (١٩٩٨) الطبعة الأولى، كلية الزراعة بدمنهور – جامعة الأسكندرية.",
+              "دليل الطالب في الحشرات الاقتصادية (١٩٩٩) الطبعة الأولى، كلية الزراعة بدمنهور، أ.د/ خليل عبد الله دراز، د/ محمد عبد القادر منصور.",
+              "علم الحشرات العام (التشريح الخارجي والداخلي) الطبعة الأولى (١٩٦٠)، أ.د/ شاكر محمد حماد.",
+              "الحشرات الاقتصادية، أ.د/ شاكر محمد حماد، أ.د/ أحمد لطفي عبد السلام (١٩٧٧).",
+              "الحشرات الاقتصادية العملية، أ.د/ أحمد لطفي عبد السلام (١٩٨٤)."
+            ]
+          },
+          {
+            "label": "المراجع الأجنبية — العملي",
+            "items": [
+              "The Science of Entomology (1994) Romoser, W.S and Stoffolano, J.G. 3rd Edition.",
+              "A Field Guide to Insects (1970): Donald J. Borror and Richard E. White."
+            ]
+          }
+        ]
+      },
+      "notes": ["الصفحة فيها ملاحظة مطبوعة: تمت الاستعانة ببعض المحاضرات والمذكرات العلمية التي تدرس في بعض الجامعات المصرية."],
+      "source": "غلاف الكتاب + صفحتي المراجع (نظري وعملي)"
+    },
+    {
+      "id": "biochemistry",
+      "title": "الكيمياء الحيوية",
+      "cover": "books/biochem.jpg",
+      "department": "قسم علوم وتكنولوجيا الأغذية والألبان",
+      "program": "برنامج علوم وتكنولوجيا الأغذية والألبان",
+      "faculty": "كلية الزراعة — جامعة دمنهور",
+      "year": "٢٠٢٦–٢٠٢٧",
+      "level": "2",
+      "levelBasis": "cover",
+      "courses": [],
+      "refs": {
+        "status": "listed",
+        "groups": [
+          {
+            "label": "المراجع العربية",
+            "items": [
+              "البنا، عمر عبد الرحمن، يوسف؛ محمد محمود، زينة؛ حامد مرسي (٢٠٠١). الكيمياء الحيوية الزراعية. دار الوفاء، الأسكندرية.",
+              "أمان؛ محمد البسطويسي، يوسف؛ محمد محمود (١٩٩٦). كيمياء وتحليل الأغذية. مكتبة المعارف الحديثة، سابا باشا، الأسكندرية.",
+              "أمان؛ محمد البسطويسي، يوسف؛ محمد محمود (١٩٩٩). تركيب وتحليل الأغذية. مكتبة المعارف الحديثة، سابا باشا، الأسكندرية."
+            ]
+          },
+          {
+            "label": "المراجع الأجنبية",
+            "items": [
+              "Alais C. & Linden G. (1991). Food Biochemistry. Springer-Science+Business Media, B.V.",
+              "Belitz H.-D., W. Grosch · P. Schieberle (2009). Food Chemistry. 4th Ed. Springer-Verlag Berlin Heidelberg.",
+              "Chesworth J. M., Stuchbury T. and Scaife J. R. (1998). An Introduction to Agricultural Biochemistry. Chapman & Hall, London, UK.",
+              "Cheung P. C. & Mehta B. M. (Eds.) (2015). Handbook of Food Chemistry. Springer-Verlag Berlin Heidelberg.",
+              "Coupland G. N. (2014). An Introduction to the Physical Chemistry of Food. Springer Science+Business Media New York.",
+              "deMan J. M., Finley J. W., Hurst W. J. and Lee C. Y. (2018). Principles of Food Chemistry. 4th Ed. Springer International Publishing AG.",
+              "Fromm H. J. & Hargrove M. S. (2012). Essentials of Biochemistry. Springer-Verlag Berlin Heidelberg.",
+              "Stenesh J. (1998). Biochemistry. Springer Science+Business Media New York.",
+              "Wong D. W.S. (2018). Mechanism and Theory in Food Chemistry, 2nd Ed. Springer International Publishing AG."
+            ]
+          },
+          {
+            "label": "مراجع الطرق المعملية",
+            "items": [
+              "عمر عبد الرحمن البنا، محمد محمود يوسف، حامد مرسي زينة. الطرق المعملية للكيمياء الحيوية، جامعة الإسكندرية، بدون تاريخ.",
+              "Cunniff, P. (ed). 1995. Official Methods of Analysis of OAC International, 16th edition. Published by AOAC International, Arlington, Virginia 22201 USA.",
+              "Forbes, B.A., D. F. Sahm, A.S. Weiss feld. 1998. Bailey & Scott's Diagnostic Microbiology, 10th edition. Mosby, Batimore, USA.",
+              "Paquoc, C.; A. Hautfenne. 1987. Standard Methods for the Analysis of Oils, Fats and Derivatives, 7th edition. Blackwell Scientific Publications Ltd, Oxoford, UK.",
+              "Plummer, D. T. 1978. An Introduction to Practical Biochemistry, 2th edition. McGraw – Hill Book Company (UK) Limited. London, UK.",
+              "Wilson, K. J. Walker. 1994. Practical Biochemistry. Cambridge University Press, Cambridge CB2 2RU, UK.",
+              "Voet, D; J. Voet. 1995. Biochemistry. 2th edition. Joho Willed & Sons, INC, New York, USA."
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "الغلاف مطبوع عليه «المستوى الثاني» و«برنامج علوم وتكنولوجيا الأغذية والألبان»، فالفرقة من الغلاف نفسه.",
+        "مفيش مقرر بكود مطابق في اللائحة اللي عندي. أقرب مقرر في المستوى الثاني هو 03202 «أساسيات الصناعات الغذائية والألبان»، فمسجل من غير كود لحد ما يتأكد."
+      ],
+      "source": "غلاف الكتاب + صفحتي مراجع (صفحة ١٣٢ + صفحة الطرق المعملية)"
+    },
+    {
+      "id": "crops-production",
+      "title": "أساسيات إنتاج المحاصيل",
+      "cover": "books/crops.jpg",
+      "department": "قسم المحاصيل",
+      "faculty": "كلية الزراعة — جامعة دمنهور",
+      "year": "٢٠٢٦–٢٠٢٧",
+      "level": "2",
+      "levelBasis": "bylaw",
+      "courses": [{ "code": "08201", "title": "أساسيات إنتاج المحاصيل", "level": "2", "term": "1" }],
+      "refs": {
+        "status": "listed",
+        "groups": [
+          {
+            "label": "المراجع",
+            "items": [
+              "أعضاء هيئة التدريس (قسم المحاصيل والميكنة الزراعية). أساسيات إنتاج المحاصيل الحقلية – كلية الزراعة – جامعة الزقازيق.",
+              "المنوفي، أسامة وآخرون. أساسيات علم النبات. كلية الزراعة جامعة الأسكندرية.",
+              "بركات، محمد وآخرون. أسس تربية النباتات.",
+              "شعلان، محمد وآخرون. أساسيات إنتاج المحاصيل. ٢٠١٠. كلية الزراعة جامعة الأسكندرية.",
+              "عبد الجواد، عبد العظيم وآخرون. مقدمة في علم المحاصيل – أساسيات الإنتاج. ١٩٨٩. الدار العربية للنشر والتوزيع.",
+              "وزارة الزراعة واستصلاح الأراضي. ٢٠١١. التوصيات الفنية لمكافحة الآفات الزراعية.",
+              "وزارة الزراعة واستصلاح الأراضي، النشرات الفنية للقمح ٢٠١٢، الشعير ٢٠٠٥، الذرة الشامية ٢٠١٣، الفول البلدي ٢٠١٢."
+            ]
+          },
+          {
+            "label": "لينكات",
+            "items": [
+              "http://almeria.com/reading.php?idm=88635",
+              "http://faostat.fao.org/site/567/default.aspx#ancor",
+              "http://nadiageology.blogspot.com/2012/04/blog-post_04.html"
+            ]
+          }
+        ]
+      },
+      "notes": ["الغلاف مطبوع عليه السنة باللاتيني (2026_2027)."],
+      "source": "غلاف الكتاب + صفحة المراجع"
+    },
+    {
+      "id": "animal-fish-production",
+      "title": "أساسيات الإنتاج الحيواني والسمكي",
+      "cover": "books/animal.jpg",
+      "department": "قسم الإنتاج الحيواني والداجني (شعبة الإنتاج الحيواني والسمكي)",
+      "faculty": "كلية الزراعة — جامعة دمنهور",
+      "year": "٢٠٢٦–٢٠٢٧",
+      "level": null,
+      "levelBasis": "ambiguous",
+      "courses": [
+        { "code": "05102", "title": "أساسيات إلانتاج الحيواني", "level": "1", "term": "2" },
+        { "code": "05201", "title": "أساسيات الإنتاج السمكي", "level": "2", "term": "1" }
+      ],
+      "refs": {
+        "status": "listed",
+        "groups": [
+          {
+            "label": "المراجع العربية",
+            "items": [
+              "أمين الجمل (٢٠٠٦). الزراعة السمكية – الجزء الأول – دار الكتاب العلمية للنشر والتوزيع – القاهرة.",
+              "أمين الجمل (٢٠٠٦). الزراعة السمكية – الجزء الثاني – دار الكتاب العلمية للنشر والتوزيع – القاهرة.",
+              "أمين الجمل (٢٠٠٦). الزراعة السمكية – الجزء الثالث – دار الكتاب العلمية للنشر والتوزيع – القاهرة.",
+              "جميل حبيب مترى (٢٠٠١). الجاموس حيوان اللبن الأول في مصر. وزارة الزراعة واستصلاح الأراضي – مركز البحوث الزراعية، الإدارة المركزية للإرشاد الزراعي، نشرة رقم ٦٧٨.",
+              "جميل حبيب مترى (٢٠٠٣). أساسيات زيادة إنتاج اللبن من الجاموس المصري. وزارة الزراعة – النقى – أمانة مجلس الأعمال.",
+              "حسن عبد الله حسن سلامة (٢٠٠٣). إنتاج الجاموس. مكتبة الأنجلو المصرية – القاهرة.",
+              "حسن عبد الحي قاعود، مجد أنور حسين مرزوق (٢٠٠٠). المجول والأغنام والماعز والإبل. دار المعارف.",
+              "حلمي رشاد محمد مطاوع (٢٠٠٣). إدارة قطاع الأغنام والماعز – وزارة الزراعة – أمانة مجلس الإعلام الريفي – النقى – جمهورية مصر العربية.",
+              "السيد أحمد جهاد (١٩٩٠). الإبل العربية إنتاج وتراث. الشركة العربية للنشر والتوزيع، المهندسين – القاهرة.",
+              "عادل سيد أحمد البيرقي (٢٠٠٨). الإبل حيوان الأمن الغذائي. منشأة المعارف – الأسكندرية.",
+              "عادل سيد أحمد البيرقي (٢٠١٢). رعاية وتربية الحيوانات المزرعية. بستان المعرفة – الأسكندرية.",
+              "عادل سيد أحمد البيرقي، أحمد علام عيسى (٢٠١٩). ماشية اللبن واللحم. مطبعة البحيرة – دمنهور.",
+              "عادل سيد أحمد البيرقي، أحمد علام عيسى (٢٠٢٠). التسمين وذبحات وقطعيات اللحوم. المطبعة المتحدة – دمنهور.",
+              "عادل سيد أحمد البيرقي، أحمد علام عيسى (٢٠١٢). التطبيقات العملية في رعاية وتربية الحيوانات المزرعية. بستان المعرفة – الأسكندرية.",
+              "عادل سيد أحمد البيرقي، أحمد علام عيسى (٢٠١٩). تربية وتحسين الحيوان. مطبعة البحيرة – البحيرة.",
+              "عادل سيد أحمد البيرقي، أحمد علام عيسى (٢٠٢٠). رعاية وتربية الجاموس والإبل. المطبعة المتحدة – دمنهور.",
+              "أقنار الحليب في الوطن العربي (٢٠٠٢). منشأة المعارف – الأسكندرية.",
+              "مزارع الإنتاج الحيواني (إنشائي – فنية – علاجية). منشأة المعارف – الأسكندرية.",
+              "محمد أحمد الحسيني (٢٠٠٤). المرشد الزراعي في إنتاج ورعاية الأغنام والماعز والحملان. مكتبة ابن سينا – مصر الجديدة – القاهرة.",
+              "محمد أحمد عبد العزيز (١٩٩٩). الجمل العربي. مكتبة ومطبعة الإشعاع الفنية – الأسكندرية."
+            ]
+          },
+          {
+            "label": "المراجع الأجنبية",
+            "items": [
+              "Ahmed, I.A and El-Barbary, A.S (1977) Studies on buffaloes and Cows in Egypt. I Mortality rate in Egyptian buffaloes. Alex J. Agric., Res, 25 (3): 391.",
+              "Andrew, A.H. (2004). Bovine medicine, Diseases and Husbandry of Cattle.",
+              "Badiola, M., Mendiola, D., & Bostock, J. (2012). Recirculating Aquaculture Systems (RAS) analysis: main issues on management and future challenges. Aquacultural Engineering, 51, 26–35. https://doi.org/10.1016/j.aquaeng.2012.07.004",
+              "Barrett, L. T., Oppedal, F., Robinson, N., & Dempster, T. (2020). Prevention not cure: a review of methods to avoid sea lice infestations in salmon aquaculture. Reviews in Aquaculture, 12, 2527–2543. https://doi.org/10.1111/raq.12456",
+              "Barrington, K., Chopin, T., & Robinson, S. (2009). Integrated multi-trophic aquaculture (IMTA) in marine temperate waters. In D. Soto (Ed.), Integrated Mariculture: A Global Review (FAO Fisheries and Aquaculture Technical Paper No. 529, pp. 7–46). FAO, Rome.",
+              "Belanger, J.D (1975) Raising milk goats the modern way. Charlotte, V.T. Garden way Pub. Co.",
+              "Briggs, H.M and Briggs, D.M (1980) Modern breeds of livestock. Macmillan Publishing Co., Inc. New York.",
+              "Cokrill, W.R. (1974) The husbandry and health of the domestic buffalo. Food and Agriculture Organization of the United Nations. Roma.",
+              "Costello, M. J. (2009). The global economic cost of sea lice to the salmonid farming industry. Journal of Fish Diseases, 32, 115–118. https://doi.org/10.1111/j.1365-2761.2008.01011.x",
+              "Dhont, J., Dierckens, K., Støttrup, J. G., Van Stappen, G., Wille, M., & Sorgeloos, P. (2013). Rotifers, Artemia and copepods as live feeds for fish larvae in aquaculture. In G. Allan & G. Burnell (Eds.), Advances in Aquaculture Hatchery Technology (pp. 157–202). Woodhead Publishing. https://doi.org/10.1533/9780857097460.1.157",
+              "Duncan, N. J., Estévez, A., Porta, J., Carazo, I., Norambuena, F., Aguilera, C., et al. (2013). Aquaculture production of meagre (Argyrosomus regius): hatchery techniques, ongrowing and market. In G. Allan & G. Burnell (Eds.), Advances in Aquaculture Hatchery Technology (pp. 519–541). Woodhead Publishing. https://doi.org/10.1533/9780857097460.3.519",
+              "El-Barbary, A.S. (1966) Some economical characterstics in Egyptian buffalo, M.Sc. Thesis, Alex. University.",
+              "El-Hedainy, Dalia, K.A. (2011). Comparison between buffalo and Friesian crossbreed male calves in meat production and meat quality characteristics under commercial conditions. Ph.D. Alex, University, Egypt.",
+              "Engle, C. R. (2010). Aquaculture Economics and Financing: Management and Analysis. Wiley-Blackwell. https://doi.org/10.1002/9780813814346",
+              "Ensminger, M.E (1993), Dairy Cattle Science. Third Edition. Interstate Publishers, INC. Danville, Illinois.",
+              "Fahimudin (1975) Domestic water buffalo, Oxford & IBH publishing Co. New Delhi. Bombay Calcutta, India.",
+              "FAO. (2009a). Sparus aurata. Cultured Aquatic Species Fact Sheets. Text by F. Colloca & S. Ceras; edited and compiled by V. Crespi & M. New. Food and Agriculture Organization of the United Nations.",
+              "FAO. (2009b). Dicentrarchus labrax. Cultured Aquatic Species Fact Sheets. Text by M. Bagni; edited and compiled by V. Crespi & M. New. Food and Agriculture Organization of the United Nations.",
+              "FAO. (2009c). Argyrosomus regius. Cultured Aquatic Species Fact Sheets. Text by P. Stipa & M. Angelini; edited and compiled by V. Crespi & M. New. Food and Agriculture Organization of the United Nations.",
+              "FAO. (2009d). Salmo salar. Cultured Aquatic Species Fact Sheets. Text by M. Jones; edited and compiled by V. Crespi & M. New. Food and Agriculture Organization of the United Nations.",
+              "FAO. (2009e). Oncorhynchus mykiss. Cultured Aquatic Species Fact Sheets. Text by I. G. Cowx; edited and compiled by V. Crespi & M. New. Food and Agriculture Organization of the United Nations.",
+              "FAO. (2024). The State of World Fisheries and Aquaculture 2024: Blue Transformation in Action. Food and Agriculture Organization of the United Nations, Rome.",
+              "Fore, M., Frank, K., Norton, T., Svendsen, E., Alfredsen, J. A., Dempster, T., et al. (2018). Precision fish farming: A new framework to improve production in aquaculture. Biosystems Engineering, 173, 176–193. https://doi.org/10.1016/j.biosystemseng.2017.10.014",
+              "Gary, L, Minish and Danny, G, Fox (1979). Beef Production and Management.",
+              "Hamre, K., Yúfera, M., Rønnestad, I., Boglione, C., Conceição, L. E. C., & Izquierdo, M. (2013). Fish larval nutrition and feed formulation: knowledge gaps and bottlenecks for advances in larval rearing. Reviews in Aquaculture, 5, S26–S58. https://doi.org/10.1111/j.1753-5131.2012.01086.x",
+              "Hetherington, L.U (1986). Home goat keeping. Published by A & C Black (Publishers) Limited, Bedford Row, London.",
+              "Ibrahim, Z.M.K., A.S. El-Barbary and E.Z.M. Oudah (1991) Studies on the French Alpine Goats under the Egyptian conditions. 3. Morphological traits of does body and Udder J, Agric. Sci., Mansoura Univ., 16 (8): 1726–1736.",
+              "Iglesias, S.P., (2014). Handbook of the marine fishes of Europe and adjacent waters. A natural classification based on collection specimens, with DNA barcodes and standardized photographs.",
+              "Kousoulaki, K., Sæther, B.-S., Albrektsen, S., & Noble, C. (2015). Review on European sea bass (Dicentrarchus labrax) nutrition and feed management: a practical guide for optimizing feed formulation and farming protocols. Aquaculture Nutrition, 21, 129–151. https://doi.org/10.1111/anu.12233",
+              "Kusuda, R. and Kawai, K., (1998). Bacterial diseases of cultured marine fish in Japan. Fish pathology, 33(4), pp.221–227.",
+              "Kusuda, R., & Kawai, K. (1998). Bacterial diseases of cultured marine fish in Japan. Fish Pathology, 33(4), 221–227.",
+              "Martins, C. I. M., Eding, E. H., Verdegem, M. C. J., Heinsbroek, L. T. N., Schneider, O., Blancheton, J.-P., Roque d'Orbcastel, E., & Verreth, J. A. J. (2010). New developments in recirculating aquaculture systems in Europe: a perspective on environmental sustainability. Aquacultural Engineering, 43, 83–93. https://doi.org/10.1016/j.aquaeng.2010.09.002",
+              "Mohamed, M.E. (1996) Improving Productivity of desert Barkin Goats by Crossing with Damascus Goats with Special Reference to Milk Procution, Ph.D. Thesis, Alexandria University.",
+              "National Research Council (NRC). (2011). Nutrient Requirements of Fish and Shrimp. The National Academies Press, Washington, DC. https://doi.org/10.17226/13039",
+              "Naylor, R. L., Hardy, R. W., Buschmann, A. H., Bush, S. R., Cao, L., Klinger, D. H., et al. (2021). A 20-year retrospective review of global aquaculture. Nature, 591, 551–563. https://doi.org/10.1038/s41586-021-03308-6",
+              "Neumann, AL and Snapp, P.R (1968) Beef Cattle. New York, London, Sydney. Toronto.",
+              "Noga, E. J. (2010). Fish Disease: Diagnosis and Treatment (2nd ed.). Wiley-Blackwell. https://doi.org/10.1002/9781118786758",
+              "Owen, J.B. (1976) Sheep Production. Bailliere, Tindal, London.",
+              "Poli, B. M., Parisi, G., Zampacavallo, G., Iurzan, F., Mecatti, M., Lupi, P., & Bonelli, A. (2003). Preliminary results on quality and quality changes in reared meagre (Argyrosomus regius): body and fillet traits and freshness changes in refrigerated commercial-size fish. Aquaculture International, 11, 301–311.",
+              "Quéméner, L. (2002). Le maigre commun (Argyrosomus regius): Biologie, pêche, marché et potentiel aquacole. Éditions Ifremer, Plouzané, France.",
+              "Reaves, P.M, and Henderson, H.O (1967) Dairy cattle feeding and management, New York. London, Sydney.",
+              "Rimmer, M. A., & Glamuzina, B. (2019). A review of grouper (Family Serranidae: Subfamily Epinephelinae) aquaculture from a sustainability science perspective. Reviews in Aquaculture, 11, 58–87. https://doi.org/10.1111/raq.12226",
+              "Roberts, R. J. (Ed.). (2012). Fish Pathology (4th ed.). Wiley-Blackwell. https://doi.org/10.1002/9781118222942",
+              "Rønnestad, I., Yúfera, M., Ueberschär, B., Ribeiro, L., Sæle, Ø., & Boglione, C. (2013). Feeding behaviour and digestive physiology in larval fish: current knowledge, and gaps and bottlenecks in research. Reviews in Aquaculture, 5, S59–S98. https://doi.org/10.1111/raq.12010",
+              "Simmons, P. (1986) Raising Sheep. The modern Way. A Garden Way Publishing book.",
+              "Soares, F., Roque, A., & Gavaia, P. J. (2018). Review of the principal diseases affecting cultured meagre (Argyrosomus regius). Aquaculture Research, 49, 1373–1382. https://doi.org/10.1111/are.13613",
+              "Sorgeloos, P., Dehasque, M., Dhert, P. and Lavens, P., (1995). Review of some aspects of marine fish larviculture.",
+              "Soto, D. (Ed.). (2009). Integrated Mariculture: A Global Review. FAO Fisheries and Aquaculture Technical Paper No. 529. FAO, Rome.",
+              "Tacon, A. G. J., & Metian, M. (2015). Feed Matters: Satisfying the Feed Demand of Aquaculture. Reviews in Fisheries Science & Aquaculture, 23, 1–10. https://doi.org/10.1080/23308249.2014.987209",
+              "Tiden, W.P. and Michael, J.C (1995) Beef Cattle Feeding and Nutrition, 2nd Edition.",
+              "Troell, M., Joyce, A., Chopin, T., Neori, A., Buschmann, A. H., & Fang, J.-G. (2009). Ecological engineering in aquaculture—Potential for integrated multi-trophic aquaculture (IMTA) in marine offshore systems. Aquaculture, 297, 1–9.",
+              "Tucker Jr, J.W., (2012). Marine fish culture. Springer Science & Business Media.",
+              "Tucker, J. W., Jr. (2012). Marine Fish Culture. Springer Science & Business Media.",
+              "Upton, J and Soden, D. (1996) An Introduction to keeping sheep. Farming press.",
+              "Williams, K. C., Irvin, S., & Barclay, M. (2009). A review of feeding practices and nutritional requirements of postlarval groupers. Aquaculture, 292, 141–152. https://doi.org/10.1016/j.aquaculture.2009.04.026",
+              "Williamson, G. Payne, W.J.A. (1975) An Introduction to Animal Husbandry in the Tropics, Longman, London.",
+              "Williamson, G and Payne, W.J.A (1965) An introduction to Animal Husbandry in the tropics. 2nd Ed. London, Colchester and Beccles.",
+              "Wison, R.T (1984) The Camel. Longman Group. Ltd. Essex, UK.",
+              "Wu, R. S. S., Shin, P. K. S., MacKay, D. W., Mollowney, M., & Johnson, D. (1999). Management of marine fish farming in the sub-tropical environment: a modelling approach. Aquaculture, 174(3–4), 279–298.",
+              "Wu, R.S.S., Shin, P.K.S., MacKay, D.W., Mollowney, M. and Johnson, D., (1999). Management of marine fish farming in the sub-tropical environment: a modelling approach. Aquaculture, 174 (3-4), pp.279-298"
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "الغلاف مش مطبوع عليه فرقة. الكتاب بيغطي الحيواني والسمكي مع بعض، واللائحة فيها مقررين منفصلين: 05102 أساسيات الإنتاج الحيواني (الفرقة الأولى، الفصل الثاني) و05201 أساسيات الإنتاج السمكي (الفرقة الثانية، الفصل الأول).",
+        "قائمة المراجع على صفحات ٢٠١–٢٠٥، ونقلتها زي ما هي. الترقيم في الصفحة الأولى مش متسلسل (بعد ١٦ يرجع لـ ١ و٢ وبعدين ١٥ و١٦)، ونقلتها بترتيبها المطبوع."
+      ],
+      "source": "غلاف الكتاب + صفحات المراجع ٢٠١–٢٠٥"
     }
   ]
 }

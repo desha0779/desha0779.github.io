@@ -279,3 +279,14 @@ input::placeholder{color:#9aa8a0}
 
 /* keep the Netlify free-plan badge off the tab bar */
 #nl-badge-frame, iframe[id^="nl-badge"]{display:none!important}
+
+/* ---------- books ---------- */
+.bookcover{
+  display:block;width:100%;max-width:250px;margin:0 auto 14px;border-radius:14px;
+  border:1px solid var(--line);box-shadow:0 8px 22px rgba(20,50,30,.12);
+}
+.bookthumb{width:52px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:0 0 auto}
+.refhead{font-size:14px;font-weight:700;color:var(--g);margin:14px 2px 6px}
+ol.refs{margin:0;padding-inline-start:22px;font-size:13.5px;line-height:1.85;color:var(--ink)}
+ol.refs li{margin-bottom:7px;overflow-wrap:anywhere}
+ol.refs li::marker{color:var(--mut);font-weight:700}

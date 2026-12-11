@@ -1,6 +1,6 @@
-const CACHE = 'zra3a-v14';
+const CACHE = 'zra3a-v15';
 const SHELL = [
-  './', './index.html', './app.css', './app.js', './curriculum.json', './exams.json', './timetable.json', './theory.json', './books.json',
+  './', './index.html', './app.css', './app.js', './curriculum.json', './exams.json', './timetable.json', './theory.json', './books.json', './books/physiology.jpg', './books/soils.jpg', './books/horticulture.jpg', './books/insects.jpg', './books/biochem.jpg', './books/crops.jpg', './books/animal.jpg',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', '../fonts.css'
 ];
 

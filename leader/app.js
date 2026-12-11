@@ -126,8 +126,24 @@ async function loadBooks() {
 }
 /* الكتب مربوطة بالمستوى + كود المادة، عشان كل كتاب ينزل في مكانه الصح */
 function allBooks() { return (BK && BK.books) || []; }
-function booksFor(code) { return allBooks().filter(b => String(b.code) === String(code)); }
-function booksForLevel(level) { return allBooks().filter(b => String(b.level) === String(level)); }
+function bookCodes(b) {
+  const list = ((b.courses || []).map(c => String(c.code)));
+  if (b.code) list.push(String(b.code));
+  return list;
+}
+function booksFor(code) { return allBooks().filter(b => bookCodes(b).includes(String(code))); }
+function bookLevels(b) {
+  const set = new Set();
+  if (b.level) set.add(String(b.level));
+  (b.courses || []).forEach(c => { if (c && c.level) set.add(String(c.level)); });
+  return set;
+}
+function booksForLevel(level) { return allBooks().filter(b => bookLevels(b).has(String(level))); }
+function refGroups(b) { return (b.refs && b.refs.groups) || []; }
+function refCount(b) { return refGroups(b).reduce((a, g) => a + ((g.items || []).length), 0); }
+function linkify(t) {
+  return esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
 
 function levelTT() {
   if (!TT) return null;
@@ -683,25 +699,41 @@ function renderCourses() {
 }
 
 function bookRow(b) {
+  const codes = bookCodes(b);
+  const n = refCount(b);
   return `<div class="course" data-act="book" data-id="${esc(b.id)}">
-    <span class="code">${esc(b.code || '—')}</span>
+    <span class="code">${esc(codes[0] || '—')}</span>
     <h4>${esc(b.title)}</h4>
-    <span class="small">${esc(b.subject || '')}</span>
+    <span class="small">${esc(String(b.department || '').replace('قسم ', ''))}${n ? ' · ' + n + ' مرجع' : ' · بدون مراجع'}</span>
     <span class="chev">›</span>
   </div>`;
 }
 
 function bookSheet(b) {
+  const codes = bookCodes(b);
+  const lv = Array.from(bookLevels(b)).sort();
+  const lvText = lv.length ? lv.map(x => LEVELS[x] || ('المستوى ' + x)).join(' + ') : 'مش متحدد';
   const rows = [
-    ['المادة', b.subject], ['الكود', b.code], ['النوع', b.kind], ['الإعداد', b.author],
-    ['القسم', b.department], ['الكلية', b.faculty], ['العام الدراسي', b.year]
+    ['القسم', b.department],
+    ['البرنامج', b.program],
+    ['العام الدراسي', b.year],
+    ['الفرقة', lvText + (b.levelBasis === 'cover' ? ' (مطبوع على الغلاف)' : '')],
+    ['مقررات اللائحة', (b.courses || []).map(c => c.code + ' ' + c.title).join(' · ')],
+    ['الغلاف', b.cover ? 'متسجل من صورة الكتاب' : '']
   ].filter(r => r[1]);
-  const body = `<div class="card tight" style="margin-bottom:12px">
+  const groups = refGroups(b);
+  const refsHtml = groups.length
+    ? groups.map(g => `<p class="refhead">${esc(g.label || 'مراجع')}</p><ol class="refs">${(g.items || []).map(t => `<li>${linkify(t)}</li>`).join('')}</ol>`).join('')
+    : `<div class="empty" style="padding:18px"><b>مفيش مراجع مسجلة للكتاب ده</b><br>${esc(((b.notes || [])[0]) || 'لو عندك صفحة المراجع ابعتها وأنا أضيفها.')}</div>`;
+  const body = `
+    ${b.cover ? `<img class="bookcover" src="${esc(b.cover)}" alt="غلاف ${esc(b.title)}" loading="lazy">` : ''}
+    <div class="card tight" style="margin-bottom:14px">
       ${rows.map((r, i) => `<div class="kv"${i === 0 ? ' style="margin-top:0"' : ''}><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}
     </div>
-    ${b.note ? `<p class="small">${esc(b.note)}</p>` : ''}
-    ${b.source ? `<p class="small" style="margin-top:10px">المصدر: ${esc(b.source)}</p>` : ''}
-    <p class="small" style="margin-top:10px">الكتاب ده متسجل من صورة الغلاف اللي وصلتني. لو عندك نسخة مختلفة أو إضافة، اكتبها في المادة نفسها.</p>`;
+    <p class="section-title" style="margin-top:0">المراجع${groups.length ? ' (' + refCount(b) + ')' : ''}</p>
+    ${refsHtml}
+    ${(b.notes || []).length ? `<div class="card tight" style="margin-top:16px">${b.notes.map(n => `<p class="small">${esc(n)}</p>`).join('')}</div>` : ''}
+    <p class="small" style="margin-top:12px">المصدر: ${esc(b.source || 'صورة الكتاب')}. الغلاف والمراجع متسجلين من صور الكتاب نفسه، مش من أي ملخص.</p>`;
   openSheet(b.title || 'كتاب', body);
 }
 
@@ -719,13 +751,23 @@ function openCourse(code) {
   const c = CUR_INDEX.get(code) || {};
   const book = S.books[code] || { title: '', note: '' };
   const refs = booksFor(code);
-  const refHtml = refs.length ? `<div class="card tight" style="margin-bottom:12px">
-      <p class="section-title" style="margin:0 0 6px">الكتاب / المرجع</p>
-      ${refs.map(b => `<div class="kv"><span>${esc(b.kind || 'مرجع')}</span><b>${esc(b.title)}</b></div>
-        ${b.author ? `<div class="kv"><span>الإعداد</span><b>${esc(b.author)}</b></div>` : ''}
-        ${b.year ? `<div class="kv"><span>العام</span><b>${esc(b.year)}</b></div>` : ''}`).join('')}
-      ${refs.some(b => b.note) ? `<p class="small" style="margin-top:8px">${esc(refs.map(b => b.note).filter(Boolean).join(' — '))}</p>` : ''}
-    </div>` : '';
+  const refHtml = refs.length ? refs.map(b => {
+    const groups = refGroups(b);
+    const n = refCount(b);
+    return `<div class="card tight" style="margin-bottom:12px">
+      <div class="row" style="gap:12px;align-items:flex-start">
+        ${b.cover ? `<img class="bookthumb" src="${esc(b.cover)}" alt="" loading="lazy">` : ''}
+        <div style="flex:1;min-width:0">
+          <p class="section-title" style="margin:0 0 4px">الكتاب / المرجع</p>
+          <b>${esc(b.title)}</b>
+          <p class="small">${esc(String(b.department || '').replace('قسم ', ''))}${b.year ? ' · ' + esc(b.year) : ''}</p>
+        </div>
+      </div>
+      ${n ? `<p class="small" style="margin-top:8px">${groups.map(g => esc(g.label || 'مراجع') + ': ' + ((g.items || []).length)).join(' · ')}</p>
+        <button class="btn ghost" style="margin-top:10px;min-height:40px;padding:8px 14px;font-size:14px" data-act="book" data-id="${esc(b.id)}">افتح المرجع كامل (${n})</button>`
+        : `<p class="small" style="margin-top:8px">مفيش مراجع مسجلة للكتاب ده.</p>`}
+    </div>`;
+  }).join('') : '';
   const body = `
     <div class="card tight" style="margin-bottom:12px">
       <div class="kv" style="margin-top:0"><span>الكود</span><b>${esc(c.code || code)}</b></div>
