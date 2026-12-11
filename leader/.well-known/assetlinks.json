@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.mustafa.leader.agri",
+        "sha256_cert_fingerprints": ["39:D6:14:F4:53:7A:6A:88:4B:A1:3E:CA:C6:B6:8F:CD:23:85:96:E1:3D:AE:8E:BF:6F:4F:09:3D:9C:88:8B:0B"]
+      }
+    }]
