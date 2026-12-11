@@ -434,6 +434,7 @@ function render() {
   if (ui.view === 'schedule') renderSchedule();
   if (ui.view === 'attendance') renderAttendance();
   if (ui.view === 'curriculum') renderCurriculum();
+  if (ui.view === 'books') renderBooks();
   if (ui.view === 'staff') renderStaff();
   if (ui.view === 'exams') renderExams();
 }
@@ -730,13 +731,33 @@ function renderCourses() {
     html += `<p class="section-title">مقررات اختيارية (${elective.length})</p><div class="stack">${elective.map(courseRow).join('')}</div>`;
   }
   const lvBooks = booksForLevel(ui.level);
-  const lvName = LEVELS[ui.level] || '';
-  html += `<p class="section-title">كتب ومراجع ${lvName}${lvBooks.length ? ' (' + lvBooks.length + ')' : ''}</p>`;
-  html += lvBooks.length
-    ? `<div class="stack">${lvBooks.map(bookRow).join('')}</div>`
-    : `<div class="empty"><b>لسه مفيش كتب متسجلة لـ${lvName}.</b><br>الكتب بتتضاف من صور الأغلفة وقوائم المراجع اللي بتوصلني. ابعت صورة الغلاف أو قائمة المراجع وأنا أضيفها هنا.</div>`;
+  html += `<div class="card tight" style="margin-top:14px">
+      <div class="card-head"><div><h3 style="font-size:15px">كتب ومراجع ${LEVELS[ui.level] || ''}</h3>
+        <p class="sub">${lvBooks.length ? lvBooks.length + ' كتاب متسجل بالغلاف والمراجع' : 'لسه مفيش كتب متسجلة للسنة دي'}</p></div>
+        <button class="btn soft sm" data-act="goto" data-view="books">تاب الكتب</button></div>
+    </div>`;
   html += `<p class="small" style="margin-top:14px">المصدر: ${esc(CUR.meta.source)}. راجع الصفحة الرسمية قبل أي قرار.</p>`;
   box.innerHTML = html;
+}
+
+function renderBooks() {
+  const years = [{ k: '1', label: 'سنة أولى' }, { k: '2', label: 'سنة تانية' }];
+  const counts = {};
+  years.forEach(y => { counts[y.k] = booksForLevel(y.k).length; });
+  if (!ui.booksYear || !counts[ui.booksYear]) ui.booksYear = counts['2'] ? '2' : (counts['1'] ? '1' : '2');
+  const chips = `<div class="chips" style="margin:4px 0 12px">${years.map(y =>
+    `<button class="chip" data-act="books-year" data-year="${y.k}" aria-pressed="${ui.booksYear === y.k}">${y.label}${counts[y.k] ? ' (' + counts[y.k] + ')' : ''}</button>`).join('')}</div>`;
+  const list = booksForLevel(ui.booksYear);
+  const label = ui.booksYear === '1' ? 'سنة أولى' : 'سنة تانية';
+  const top = `<div class="card tight" style="margin-bottom:12px">
+      <h3 style="font-size:16px">كتب ومراجع ${label}</h3>
+      <p class="sub" style="margin-top:4px">كل كتاب متسجل من صورة غلافه وقائمة مراجعه اللي جوه الكتاب — مش من أي ملخص. اختار السنة اللي انت فيها.</p>
+    </div>` + chips;
+  const body = list.length
+    ? `<p class="section-title">${list.length} كتاب</p><div class="stack">${list.map(bookRow).join('')}</div>`
+    : `<div class="empty"><b>لسه مفيش كتب متسجلة لـ${label}.</b><br>الكتب بتتضاف من صور الأغلفة وقوائم المراجع. ابعت صورة الغلاف أو قائمة المراجع وأنا أضيفها هنا.</div>`;
+  $('#booksTop').innerHTML = top;
+  $('#booksList').innerHTML = body + `<p class="small" style="margin-top:14px">المراجع زي ما هي مطبوعة في كل كتاب، ومفيش أي إضافة من عندي.</p>`;
 }
 
 function bookRow(b) {
@@ -1075,6 +1096,11 @@ document.addEventListener('click', async (e) => {
     S.sessions.push(s); save(); closeSheet(); render(); toast('اتضافت للجدول');
   }
   if (act === 'course') openCourse(btn.dataset.code);
+  if (act === 'books-year') {
+    ui.booksYear = btn.dataset.year;
+    renderBooks();
+    return;
+  }
   if (act === 'book') {
     const b = allBooks().find(x => String(x.id) === btn.dataset.id);
     if (b) bookSheet(b);
