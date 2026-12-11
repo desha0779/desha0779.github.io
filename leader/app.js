@@ -265,7 +265,7 @@ function theorySelected() {
   if (!list.length) return null;
   if (ui.theory) { const hit = list.find(s => s.id === ui.theory); if (hit) return hit; }
   const pref = `${S.profile.level || '1'}-${S.profile.bylaw || 'new'}`;
-  return list.find(s => s.id === pref) || list.find(s => s.level === S.profile.level) || list[0];
+  return list.find(s => s.id === pref) || list.find(s => s.level === S.profile.level) || null;
 }
 function renderTheory() {
   const list = theorySchedules();
@@ -309,9 +309,14 @@ function labSlot(lab, no) {
   }
   return null;
 }
+function examsLevelOk() {
+  if (!EX) return false;
+  const lv = EX.meta && EX.meta.level;
+  return !lv || String(lv) === String(S.profile.level || '1');
+}
+function examsForLevel() { return examsLevelOk() ? (EX.exams || []) : []; }
 function upcomingExams() {
-  if (!EX) return [];
-  return EX.exams.filter(e => daysLeft(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+  return examsForLevel().filter(e => daysLeft(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function renderExams() {
@@ -343,7 +348,9 @@ function renderExams() {
       <div class="big" style="margin-top:10px">${esc(when)}</div>
     </div>`;
   } else {
-    hero = `<div class="card hero"><h2>مفيش امتحانات جاية مسجلة</h2><p class="sub" style="margin-top:4px">الجدول الحالي بيغطي امتحانات العملي والشفوي من ١٣ إلى ٢٢ ديسمبر.</p></div>`;
+    hero = examsLevelOk()
+      ? `<div class="card hero"><h2>مفيش امتحانات جاية مسجلة</h2><p class="sub" style="margin-top:4px">الجدول الحالي بيغطي امتحانات العملي والشفوي من ١٣ إلى ٢٢ ديسمبر.</p></div>`
+      : `<div class="card hero"><h2>امتحانات العملي والشفوي لفرقتك لسه ماوصلتش</h2><p class="sub" style="margin-top:4px">القائمة اللي عندي للمستوى الأول. امتحانات النظري تحت — وابعت قائمة العملي بتاعتك وأنا أضيفها.</p></div>`;
   }
 
   const g = groupOf(S.profile.studentNo);
@@ -355,7 +362,7 @@ function renderExams() {
   </div>`;
 
   let labs = '';
-  if (g) {
+  if (g && examsLevelOk()) {
     labs = `<p class="section-title">معملك</p><div class="stack">` + EX.labs.map(lab => {
       const slot = labSlot(lab, S.profile.studentNo);
       return `<div class="card tight">
@@ -366,7 +373,7 @@ function renderExams() {
     }).join('') + `</div>`;
   }
 
-  const examRows = EX.exams.map(e => {
+  const examRows = examsForLevel().map(e => {
     const dl = daysLeft(e.date);
     const badge = dl < 0 ? '<span class="pill grey">خلص</span>' : dl === 0 ? '<span class="pill bad">النهاردة</span>' : dl === 1 ? '<span class="pill warn">بكرة</span>' : `<span class="pill">بعد ${dl} يوم</span>`;
     return `<div class="sess" style="opacity:${dl < 0 ? .55 : 1}">
