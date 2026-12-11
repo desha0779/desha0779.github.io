@@ -477,6 +477,30 @@ function nextSession() {
 }
 
 /* ---------------- view: today ---------------- */
+/* ---------------- install (PWA) ---------------- */
+let INSTALL_EVT = null;
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+function renderInstallCard() {
+  const box = document.getElementById('installBox');
+  if (!box) return;
+  if (isStandalone()) { box.innerHTML = ''; return; }
+  const head = `<div class="card" style="margin-top:12px">
+      <div class="card-head"><div><h3 style="font-size:15.5px">خليها تطبيق على شاشتك</h3>
+        <p class="sub">Leader بيشتغل من غير شريط العنوان، ويفتح من غير نت بعد أول مرة.</p></div></div>`;
+  if (INSTALL_EVT) {
+    box.innerHTML = head + `<button class="btn block" style="margin-top:12px" data-act="install-app">ثبّت التطبيق</button></div>`;
+  } else if (isIOS()) {
+    box.innerHTML = head + `<p class="small" style="margin-top:10px">من Safari: اضغط زر المشاركة ⤴ وبعدين «إضافة إلى الشاشة الرئيسية».</p></div>`;
+  } else {
+    box.innerHTML = head + `<p class="small" style="margin-top:10px">من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p></div>`;
+  }
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INSTALL_EVT = e; renderInstallCard(); });
+window.addEventListener('appinstalled', () => { INSTALL_EVT = null; toast('تمام — Leader اتحط على شاشتك'); renderInstallCard(); });
+
 function renderToday() {
   const now = new Date();
   const di = todayIdx();
@@ -524,6 +548,7 @@ function renderToday() {
   }
 
   $('#todayTop').innerHTML = hero + examAlert;
+  renderInstallCard();
 
   if (!list.length) {
     if (!S.sessions.length && officialToday.length) {
@@ -1107,6 +1132,11 @@ document.addEventListener('click', async (e) => {
     S.sessions.push(s); save(); closeSheet(); render(); toast('اتضافت للجدول');
   }
   if (act === 'course') openCourse(btn.dataset.code);
+  if (act === 'install-app') {
+    if (INSTALL_EVT) { INSTALL_EVT.prompt(); INSTALL_EVT = null; }
+    else toast('من قائمة المتصفح اختار «تثبيت التطبيق»');
+    return;
+  }
   if (act === 'books-year') {
     ui.booksYear = btn.dataset.year;
     renderBooks();
