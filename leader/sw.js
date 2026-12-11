@@ -1,6 +1,6 @@
-const CACHE = 'zra3a-v28';
+const CACHE = 'zra3a-v29';
 const SHELL = [
-  './', './index.html', './app.css', './app.js', './curriculum.json', './exams.json', './timetable.json', './theory.json', './books.json', './books/physiology.jpg', './books/soils.jpg', './books/horticulture.jpg', './books/insects.jpg', './books/biochem.jpg', './books/crops.jpg', './books/animal.jpg',
+  './', './index.html', './install.html', './app.css', './app.js', './curriculum.json', './exams.json', './timetable.json', './theory.json', './books.json', './books/physiology.jpg', './books/soils.jpg', './books/horticulture.jpg', './books/insects.jpg', './books/biochem.jpg', './books/crops.jpg', './books/animal.jpg',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', '../fonts.css'
 ];
 
