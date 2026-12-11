@@ -41,10 +41,12 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return structuredClone(DEFAULTS);
     const parsed = JSON.parse(raw);
-    return Object.assign(structuredClone(DEFAULTS), parsed, {
+    const out = Object.assign(structuredClone(DEFAULTS), parsed, {
       profile: Object.assign({}, DEFAULTS.profile, parsed.profile || {}),
       settings: Object.assign({}, DEFAULTS.settings, parsed.settings || {})
     });
+    if (out.profile.group && !validGroup(out.profile.group)) out.profile.group = '';
+    return out;
   } catch (e) { return structuredClone(DEFAULTS); }
 }
 function save() {
@@ -53,6 +55,7 @@ function save() {
 function uid() { return Math.random().toString(36).slice(2, 9); }
 
 /* ---------------- helpers ---------------- */
+function validGroup(v) { return ['A', 'B', 'C', 'D', 'E'].includes(String(v || '').toUpperCase()); }
 function todayIdx() { return (new Date().getDay() + 1) % 7; }
 function iso(d) { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
 function parseISO(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
@@ -482,7 +485,7 @@ function renderToday() {
         <button class="btn ghost" data-act="add-session">ضيف محاضرة</button>
       </div>
     </div>`;
-  } else if (!S.sessions.length && nx) {
+  } else if (nx) {
     const mins = Math.max(0, Math.round((new Date(nx.date.getFullYear(), nx.date.getMonth(), nx.date.getDate(), ...nx.session.start.split(':').map(Number)) - now) / 60000));
     const cd = mins >= 60 ? `${Math.floor(mins / 60)} ساعة${mins % 60 ? ' و' + (mins % 60) + ' دقيقة' : ''}` : `${mins} دقيقة`;
     hero = `<div class="card hero">
