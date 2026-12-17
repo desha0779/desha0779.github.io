@@ -413,7 +413,8 @@ function admissionBlock() {
   const a = TT.admission, m = a.medical || {};
   return `<p class="section-title">${esc(a.title)}</p>
     <div class="card tight"><ul class="clean">${(a.documents || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
-    ${a.copiesNote ? `<p class="small" style="margin-top:8px">${esc(a.copiesNote)}</p>` : ''}</div>
+    ${a.copiesNote ? `<p class="small" style="margin-top:8px">${esc(a.copiesNote)}</p>` : ''}
+    ${a.feesNote ? `<p class="small" style="margin-top:8px">${esc(a.feesNote)}</p>` : ''}</div>
     <div class="card tight" style="margin-top:10px"><h3 style="font-size:15px">الكشف الطبي</h3>
       ${m.place ? `<div class="kv"><span>المكان</span><b>${esc(m.place)}</b></div>` : ''}
       ${m.hours ? `<div class="kv"><span>المواعيد</span><b>${esc(m.hours)}</b></div>` : ''}
