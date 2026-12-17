@@ -399,8 +399,8 @@ function renderExams() {
   $('#examsList').innerHTML =
     labs +
     renderTheory() +
-    `<p class="section-title">جدول امتحانات العملي والشفوي</p><div class="stack">${examRows}</div>` +
-    `<p class="small" style="margin-top:10px">${esc(EX.examRules.evenWeeks)} · ${esc(EX.examRules.oddWeeks)}</p>` +
+    (examRows ? `<p class="section-title">جدول امتحانات العملي والشفوي</p><div class="stack">${examRows}</div>` +
+    `<p class="small" style="margin-top:10px">${esc(EX.examRules.evenWeeks)} · ${esc(EX.examRules.oddWeeks)}</p>` : '') +
     `<p class="section-title">تسليمات مهمة</p><div class="stack">${deadlines}</div>` +
     `<p class="section-title">ملاحظات</p><div class="stack">${notes}</div>` +
     `<p class="section-title">روابط</p><div class="stack">${links}</div>` +
